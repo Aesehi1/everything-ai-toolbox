@@ -163,9 +163,24 @@ img { max-width: 100%; }
   border-radius: var(--radius);
   padding: 18px;
 }
-.cat { min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; }
+.cat { min-height: 168px; display: flex; flex-direction: column; justify-content: space-between; border-top: 3px solid var(--accent, var(--line)); }
 .cat b, .goal b { font-family: var(--font-fraunces), serif; font-size: 1.35rem; }
 .swatch { width: 34px; height: 8px; border-radius: 99px; }
+.cat-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  color: #16120e;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-right: 8px;
+}
+.category-page .page-title { color: var(--accent, var(--text)); }
+.category-page .kicker { color: var(--accent, var(--lime)); }
+.post-list { padding-left: 18px; }
+.post-list li { margin: 6px 0; }
 
 .card h3, .trend h3 { margin: 8px 0; font-size: 1.15rem; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.86rem; }

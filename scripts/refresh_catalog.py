@@ -13,8 +13,10 @@ What it does:
      source before adding it to scripts/build_catalog.py.
   5. Rebuilds data/catalog.json via scripts/build_catalog.py.
 
-X view counts are not refreshed automatically. Update those from a new X export
-and rebuild. The site does not need an API key for search.
+X view counts are not refreshed automatically. The catalog schema is version 2:
+each item has categories, resourceType, origin, sourcePosts, and weighted X metrics.
+Update X metrics from a new export in data/x-pull-2026-12-27.json and rebuild.
+The site does not need an API key for search.
 """
 
 from __future__ import annotations
@@ -37,6 +39,8 @@ AWESOME_LISTS = [
     "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md",
     "https://raw.githubusercontent.com/enescingoz/awesome-n8n-templates/main/README.md",
     "https://raw.githubusercontent.com/f/prompts.chat/main/README.md",
+    "https://raw.githubusercontent.com/shannhk/avoid-slop/main/README.md",
+    "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md",
 ]
 
 GITHUB_LINK = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)")

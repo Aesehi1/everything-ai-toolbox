@@ -20,7 +20,7 @@ npm start
 
 ## Search
 
-Search works without a paid API. Every item is tagged with goals, use cases, and keywords. The matcher expands synonyms (`inbox` → `gmail`, `summarize` → `digest`) and allows one-character typos on longer words.
+Search works without a paid API. Every item is tagged with goals, categories, resource type, use cases, and keywords. The matcher expands synonyms (`inbox` → `gmail`, `writing` → `humanize`, `game` → `godot`) and goal phrases such as “make my writing sound less like AI”, “build a game with AI”, and “make my site look less generic”.
 
 Optional re-rank: set `OPENAI_API_KEY` or `XAI_API_KEY` and `POST /api/rerank` with `{ "query": "..." }`. If no key is present, the route returns the local ranking.
 
@@ -28,7 +28,13 @@ Optional re-rank: set `OPENAI_API_KEY` or `XAI_API_KEY` and `POST /api/rerank` w
 
 Structured data lives in `data/catalog.json`. Schema notes are in `data/SCHEMA.md`.
 
-Rebuild from the seed lists and the CC0 prompts.chat CSV:
+The catalog merges:
+
+- `data/seed-catalog.json`, the earlier 316-item snapshot
+- `data/x-pull-2026-12-27.json`, the 2026-12-27 X pull
+- verified curated fills for thin categories
+
+Rebuild:
 
 ```bash
 npm run catalog:build
@@ -40,13 +46,17 @@ Refresh GitHub stars, then rebuild:
 npm run catalog:refresh
 ```
 
-`scripts/refresh_catalog.py` reads star counts from [ungh.cc](https://ungh.cc) and writes `data/stars-cache.json`. It also scans public awesome-list READMEs and writes GitHub links that are not yet in the catalog to `data/awesome-candidates.json`. Review a candidate and add it to `scripts/build_catalog.py` before it appears on the site. X view counts come from a dated export and are not fetched live. To update them, replace the X snapshot fields and rebuild.
+`scripts/refresh_catalog.py` reads star counts from [ungh.cc](https://ungh.cc) and writes `data/stars-cache.json`. It also scans public awesome-list READMEs and writes GitHub links that are not yet in the catalog to `data/awesome-candidates.json`. Review a candidate and add it to `scripts/build_catalog.py` before it appears on the site. X view counts come from the dated export and are not fetched live. To update them, replace `data/x-pull-2026-12-27.json` and rebuild.
+
+Roundup posts do not give their full view count to every resource they list. Trending uses the split views, likes, posts from the last four weeks, and GitHub stars.
 
 ## What is in the catalog
 
-Nine categories: Claude Skills, ChatGPT prompts, Codex skills, MCP servers, AI agents, n8n workflows, Automation templates, AI cheat sheets, and Open-source AI tools.
+Twenty categories: Claude Skills, ChatGPT prompts, Codex skills, MCP servers, AI agents, n8n workflows, Automation templates, AI cheat sheets, Open-source AI tools, Design, Removing AI slop, Gaming, Vibe coding and app builders, Image, video, and voice generation, Marketing and growth, Research and data, Browser and computer-use agents, Local and private AI, Memory, context, and RAG, and Security and evals.
 
-Every item links to a public source. Prompt text from prompts.chat is CC0 and attributed. Other items are summarized and linked, not copied in full.
+Every category can hold skills, MCP servers, prompts, rules files, agents, workflows, cheat sheets, and tools. Each category page has type filters.
+
+Every item links to a public source. Prompt text from prompts.chat is CC0 and attributed. Other items are summarized and linked, not copied in full. Curated items are marked separately from items trending on X.
 
 ## Hosting
 

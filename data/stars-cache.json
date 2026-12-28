@@ -15,7 +15,7 @@
     "pushedAt": "2026-12-25T21:18:50Z"
   },
   "csml-rpi/AI-CFD-Scientist": {
-    "stars": 110,
+    "stars": 111,
     "description": "End-to-end agentic CFD research pipeline covering ideation, OpenFOAM verification, cross-case analysis, and manuscript drafting.",
     "pushedAt": "2026-12-26T20:01:43Z"
   },
@@ -26,7 +26,7 @@
   },
   "alirezarezvani/claude-skills": {
     "stars": 31671,
-    "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents \u2014 engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills.",
+    "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills.",
     "pushedAt": "2026-12-05T05:05:04Z"
   },
   "hesreallyhim/awesome-claude-code": {
@@ -96,7 +96,7 @@
   },
   "OpenHands/OpenHands": {
     "stars": 96452,
-    "description": "\ud83d\ude4c OpenHands: AI-Driven Development",
+    "description": "🙌 OpenHands: AI-Driven Development",
     "pushedAt": "2026-12-27T00:04:12Z"
   },
   "aaif-goose/goose": {
@@ -105,9 +105,9 @@
     "pushedAt": "2026-12-25T17:30:48Z"
   },
   "crewAIInc/crewAI": {
-    "stars": 62286,
+    "stars": 62192,
     "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
-    "pushedAt": "2026-12-27T05:37:12Z"
+    "pushedAt": "2026-12-24T00:18:39Z"
   },
   "langchain-ai/langgraph": {
     "stars": 46849,
@@ -146,7 +146,7 @@
   },
   "activepieces/activepieces": {
     "stars": 26327,
-    "description": "AI Agents & MCPs & AI Workflow Automation \u2022 (~400 MCP servers for AI agents) \u2022 AI Automation / AI Agent with MCPs \u2022 AI Workflows & AI Agents \u2022 MCPs for AI Agents",
+    "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
     "pushedAt": "2026-12-26T22:39:30Z"
   },
   "huginn/huginn": {
@@ -161,7 +161,7 @@
   },
   "f/prompts.chat": {
     "stars": 181638,
-    "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source \u2014 self-host for your organization with complete privacy.",
+    "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
     "pushedAt": "2026-12-24T07:09:33Z"
   },
   "ollama/ollama": {
@@ -186,13 +186,13 @@
   },
   "huggingface/transformers": {
     "stars": 170415,
-    "description": "\ud83e\udd17 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+    "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
     "pushedAt": "2026-12-26T22:49:47Z"
   },
   "Comfy-Org/ComfyUI": {
-    "stars": 153210,
+    "stars": 153447,
     "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
-    "pushedAt": "2026-12-27T00:13:39Z"
+    "pushedAt": "2026-12-28T01:34:52Z"
   },
   "deepseek-ai/DeepInfer": {
     "stars": 28257,
@@ -205,8 +205,8 @@
     "pushedAt": "2026-12-26T16:13:33Z"
   },
   "benchflow-ai/awesome-evals": {
-    "stars": 1460,
-    "description": "A curated, non-BS library of the best resources for building and evaluating AI agents \u2014 papers, blogs, talks, tools, benchmarks. Maintained by BenchFlow.",
+    "stars": 1551,
+    "description": "A curated, non-BS library of the best resources for building and evaluating AI agents — papers, blogs, talks, tools, benchmarks. Maintained by BenchFlow.",
     "pushedAt": "2026-12-09T11:17:35Z"
   },
   "langgenius/dify": {
@@ -225,8 +225,8 @@
     "pushedAt": "2026-12-27T00:23:53Z"
   },
   "dair-ai/Prompt-Engineering-Guide": {
-    "stars": 81022,
-    "description": "\ud83d\udc19 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents.",
+    "stars": 81035,
+    "description": "🐙 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents.",
     "pushedAt": "2026-03-11T20:09:13Z"
   },
   "anthropics/claude-cookbooks": {
@@ -241,7 +241,7 @@
   },
   "FoundationAgents/MetaGPT": {
     "stars": 71871,
-    "description": "\ud83c\udf1f The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+    "description": "🌟 The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
     "pushedAt": "2026-01-21T10:12:33Z"
   },
   "Significant-Gravitas/AutoGPT": {
@@ -326,18 +326,18 @@
   },
   "enescingoz/awesome-n8n-templates": {
     "stars": 26989,
-    "description": "280+ free n8n automation templates \u2014 ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG   chatbots, email automation, social media, DevOps, and document processing. The largest open-source n8n template collection.",
+    "description": "280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG   chatbots, email automation, social media, DevOps, and document processing. The largest open-source n8n template collection.",
     "pushedAt": "2026-09-12T13:00:32Z"
   },
   "Zie619/n8n-workflows": {
-    "stars": 57707,
+    "stars": 57712,
     "description": "all of the workflows of n8n i could find (also from the site itself)",
     "pushedAt": "2026-06-24T14:16:03Z"
   },
   "anomalyco/opencode": {
-    "stars": 236615,
+    "stars": 236899,
     "description": "The open source coding agent.",
-    "pushedAt": "2026-12-26T20:31:21Z"
+    "pushedAt": "2026-12-27T23:18:43Z"
   },
   "google-gemini/gemini-cli": {
     "stars": 110295,
@@ -371,7 +371,7 @@
   },
   "huggingface/smolagents": {
     "stars": 30996,
-    "description": "\ud83e\udd17 smolagents: a barebones library for agents that think in code.",
+    "description": "🤗 smolagents: a barebones library for agents that think in code.",
     "pushedAt": "2026-12-24T08:59:24Z"
   },
   "Mintplex-Labs/anything-llm": {
@@ -391,12 +391,12 @@
   },
   "langfuse/langfuse": {
     "stars": 39092,
-    "description": "\ud83e\udea2 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+    "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
     "pushedAt": "2026-12-26T03:26:56Z"
   },
   "stanfordnlp/dspy": {
     "stars": 39685,
-    "description": "DSPy: The framework for programming\u2014not prompting\u2014language models",
+    "description": "DSPy: The framework for programming—not prompting—language models",
     "pushedAt": "2026-12-26T21:50:35Z"
   },
   "BerriAI/litellm": {
@@ -411,7 +411,7 @@
   },
   "lobehub/lobehub": {
     "stars": 86954,
-    "description": "\ud83e\udd2f LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
+    "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
     "pushedAt": "2026-12-27T01:29:33Z"
   },
   "deepseek-ai/DeepSeek-V3": {
@@ -446,7 +446,7 @@
   },
   "triggerdotdev/trigger.dev": {
     "stars": 17023,
-    "description": "Trigger.dev \u2013 build and deploy durable AI agents and workflows",
+    "description": "Trigger.dev – build and deploy durable AI agents and workflows",
     "pushedAt": "2026-12-23T12:13:03Z"
   },
   "automatisch/automatisch": {
@@ -456,12 +456,12 @@
   },
   "PrefectHQ/fastmcp": {
     "stars": 29141,
-    "description": "\ud83d\ude80 The fast, Pythonic way to build MCP servers and clients.",
+    "description": "🚀 The fast, Pythonic way to build MCP servers and clients.",
     "pushedAt": "2026-12-27T09:42:37Z"
   },
   "jlowin/fastmcp": {
     "stars": 29137,
-    "description": "\ud83d\ude80 The fast, Pythonic way to build MCP servers and clients.",
+    "description": "🚀 The fast, Pythonic way to build MCP servers and clients.",
     "pushedAt": "2026-12-27T03:42:26Z"
   },
   "modelcontextprotocol/python-sdk": {
@@ -491,7 +491,7 @@
   },
   "travisvn/awesome-claude-skills": {
     "stars": 16211,
-    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows \u2014 particularly Claude Code",
+    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows — particularly Claude Code",
     "pushedAt": "2026-04-28T19:30:24Z"
   },
   "BehiSecc/awesome-claude-skills": {
@@ -586,7 +586,7 @@
   },
   "vibrantlabsai/ragas": {
     "stars": 16701,
-    "description": "Supercharge Your LLM Application Evaluations \ud83d\ude80",
+    "description": "Supercharge Your LLM Application Evaluations 🚀",
     "pushedAt": "2026-11-14T03:06:20Z"
   },
   "deepset-ai/haystack": {
@@ -596,7 +596,7 @@
   },
   "camel-ai/camel": {
     "stars": 18168,
-    "description": "\ud83d\udc2b CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org",
+    "description": "🐫 CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org",
     "pushedAt": "2026-12-21T12:47:53Z"
   },
   "ag2ai/ag2": {
@@ -610,7 +610,7 @@
     "pushedAt": "2026-12-25T14:45:01Z"
   },
   "khoj-ai/khoj": {
-    "stars": 38549,
+    "stars": 38554,
     "description": "Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)",
     "pushedAt": "2026-12-20T06:51:54Z"
   },
@@ -621,7 +621,7 @@
   },
   "reworkd/AgentGPT": {
     "stars": 36260,
-    "description": "\ud83e\udd16 Assemble, configure, and deploy autonomous AI Agents in your browser.",
+    "description": "🤖 Assemble, configure, and deploy autonomous AI Agents in your browser.",
     "pushedAt": "2025-04-29T01:19:32Z"
   },
   "AntonOsika/gpt-engineer": {
@@ -670,7 +670,7 @@
     "pushedAt": "2026-12-27T00:36:51Z"
   },
   "hashicorp/terraform-mcp-server": {
-    "stars": 1576,
+    "stars": 1578,
     "description": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
     "pushedAt": "2026-12-21T19:11:13Z"
   },
@@ -682,7 +682,7 @@
   "elastic/mcp-server-elasticsearch": {
     "stars": 753,
     "description": null,
-    "pushedAt": "2026-12-23T15:48:06Z"
+    "pushedAt": "2026-12-27T19:48:02Z"
   },
   "chroma-core/chroma-mcp": {
     "stars": 606,
@@ -690,7 +690,7 @@
     "pushedAt": "2025-09-17T20:20:13Z"
   },
   "qdrant/mcp-server-qdrant": {
-    "stars": 1590,
+    "stars": 1591,
     "description": "An official Qdrant Model Context Protocol (MCP) server implementation",
     "pushedAt": "2026-12-22T18:13:09Z"
   },
@@ -716,7 +716,7 @@
   },
   "executeautomation/mcp-playwright": {
     "stars": 5686,
-    "description": "Playwright Model Context Protocol Server - Tool to automate Browsers and APIs in Claude Desktop, Cline, Cursor IDE and More \ud83d\udd0c",
+    "description": "Playwright Model Context Protocol Server - Tool to automate Browsers and APIs in Claude Desktop, Cline, Cursor IDE and More 🔌",
     "pushedAt": "2025-12-13T04:28:38Z"
   },
   "restyler/awesome-n8n": {
@@ -726,7 +726,7 @@
   },
   "wassupjay/n8n-free-templates": {
     "stars": 6278,
-    "description": " A curated set of 200+ plug-and-play n8n workflows that fuse classic automation with today\u2019s AI stack\u2014vector DBs, embeddings, and LLMs. Import any JSON, add your creds, hit Activate, and you\u2019re live. Built to demo, prototype, or drop straight into production.",
+    "description": " A curated set of 200+ plug-and-play n8n workflows that fuse classic automation with today’s AI stack—vector DBs, embeddings, and LLMs. Import any JSON, add your creds, hit Activate, and you’re live. Built to demo, prototype, or drop straight into production.",
     "pushedAt": "2025-08-01T16:55:04Z"
   },
   "0xeb/TheBigPromptLibrary": {
@@ -758,5 +758,15 @@
     "stars": 276656,
     "description": "The agent that grows with you",
     "pushedAt": "2026-12-27T19:58:14Z"
+  },
+  "e2b-dev/E2B": {
+    "stars": 15393,
+    "description": "Open-source, secure environment with real-world tools for enterprise-grade agents.",
+    "pushedAt": "2026-12-26T07:16:54Z"
+  },
+  "node-red/node-red": {
+    "stars": 24034,
+    "description": "Low-code programming for event-driven applications",
+    "pushedAt": "2026-12-23T21:21:46Z"
   }
 }

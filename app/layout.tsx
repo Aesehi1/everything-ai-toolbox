@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s · Everything AI",
   },
   description:
-    "Search AI tools by the job you want done. Claude skills, prompts, MCP servers, agents, n8n workflows, and open-source tools in one catalog.",
+    "Search AI tools by the job you want done. Skills, prompts, MCP servers, agents, workflows, design, games, local models, and anti-slop resources in one catalog.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

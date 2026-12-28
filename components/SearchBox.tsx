@@ -5,8 +5,9 @@ import { FormEvent, useState } from "react";
 
 const EXAMPLES = [
   "summarize my inbox every morning",
-  "research leads from LinkedIn",
-  "turn a YouTube video into a blog post",
+  "make my writing sound less like AI",
+  "build a game with AI",
+  "make my site look less generic",
   "review my pull requests",
 ];
 

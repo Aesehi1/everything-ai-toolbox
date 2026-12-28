@@ -7,10 +7,21 @@ import { ItemCard } from "@/components/ItemCard";
 import { sortItems } from "@/lib/catalog";
 import type { CatalogItem } from "@/lib/types";
 
+function hrefFor(basePath: string, sort: string, type: string) {
+  const params = new URLSearchParams();
+  if (sort && sort !== "trending") params.set("sort", sort);
+  if (type && type !== "all") params.set("type", type);
+  const query = params.toString();
+  return query ? `${basePath}?${query}` : basePath;
+}
+
 function BrowseInner({ items, basePath }: { items: CatalogItem[]; basePath: string }) {
   const params = useSearchParams();
   const sort = params.get("sort") || "trending";
-  const sorted = sortItems(items, sort);
+  const type = params.get("type") || "all";
+  const types = [...new Set(items.map((item) => item.resourceType))].sort();
+  const filtered = type === "all" ? items : items.filter((item) => item.resourceType === type);
+  const sorted = sortItems(filtered, sort);
   const options = [
     ["trending", "Trending"],
     ["loved", "Most loved"],
@@ -18,11 +29,11 @@ function BrowseInner({ items, basePath }: { items: CatalogItem[]; basePath: stri
   ] as const;
   return (
     <div>
-      <div className="toolbar">
+      <div className="toolbar" aria-label="Sort">
         {options.map(([value, label]) => (
           <Link
             key={value}
-            href={`${basePath}?sort=${value}`}
+            href={hrefFor(basePath, value, type)}
             className="chip"
             aria-current={sort === value ? "true" : undefined}
           >
@@ -30,6 +41,22 @@ function BrowseInner({ items, basePath }: { items: CatalogItem[]; basePath: stri
           </Link>
         ))}
       </div>
+      <div className="toolbar" aria-label="Resource type">
+        <Link href={hrefFor(basePath, sort, "all")} className="chip" aria-current={type === "all" ? "true" : undefined}>
+          All types
+        </Link>
+        {types.map((value) => (
+          <Link
+            key={value}
+            href={hrefFor(basePath, sort, value)}
+            className="chip"
+            aria-current={type === value ? "true" : undefined}
+          >
+            {value}
+          </Link>
+        ))}
+      </div>
+      <p className="muted">{sorted.length} shown</p>
       <div className="grid cards">
         {sorted.map((item) => (
           <ItemCard key={item.slug} item={item} />

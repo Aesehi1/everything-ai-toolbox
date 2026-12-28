@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ItemCard } from "@/components/ItemCard";
 import { SearchBox } from "@/components/SearchBox";
 import { catalog, formatCount, trendingItems } from "@/lib/catalog";
+import { CATEGORIES, GOALS } from "@/lib/types";
 import type { CatalogItem } from "@/lib/types";
 
 function mostLoved(limit: number): CatalogItem[] {
@@ -17,17 +18,16 @@ function mostLoved(limit: number): CatalogItem[] {
   }
   return picked;
 }
-import { CATEGORIES, GOALS } from "@/lib/types";
 
 export default function HomePage() {
-  const trending = trendingItems(6);
+  const trending = trendingItems(8);
   return (
     <div className="shell">
       <section className="hero">
-        <div className="kicker">Goal-first catalog · {catalog.items.length} sourced tools</div>
+        <div className="kicker">Goal-first catalog · {catalog.items.length} sourced tools · {CATEGORIES.length} categories</div>
         <h1>Start with the job, not the tool.</h1>
         <p>
-          Everything AI is a toolbox for the outcome you want. Search “summarize my inbox every morning” or “review my pull requests” and get ranked matches across skills, prompts, MCP servers, workflows, and open-source tools.
+          Everything AI is a toolbox for the outcome you want. Search “make my writing sound less like AI”, “build a game with AI”, or “review my pull requests” and get ranked matches across skills, prompts, MCP servers, workflows, and open-source tools.
         </p>
         <SearchBox large />
       </section>
@@ -35,16 +35,18 @@ export default function HomePage() {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2>Trending on X</h2>
-            <p className="muted">Hot this week from the latest public posts, ranked by views. Snapshot {catalog.xDataGatheredAt}.</p>
+            <h2>Trending</h2>
+            <p className="muted">
+              Ranked by weighted X views, likes, posts from the last four weeks, and GitHub stars. Roundup posts split their views across the resources they name. X snapshot {catalog.xDataGatheredAt}. Catalog {catalog.generatedAt}.
+            </p>
           </div>
         </div>
         <div className="trend-row">
-          {trending.map((item) => (
+          {trending.map((item, index) => (
             <Link key={item.slug} href={`/items/${item.slug}`} className="trend">
-              <div className="meta">{item.popularity.xPostUrl ? "X source" : "Catalog"}</div>
+              <div className="meta">#{index + 1} · {item.origin === "curated" ? "Curated" : "Trending on X"}</div>
               <h3>{item.name}</h3>
-              <strong>{formatCount(item.popularity.xViews)} views</strong>
+              <strong>{formatCount(item.popularity.xViews)} weighted views</strong>
               <p className="muted">{item.summary}</p>
             </Link>
           ))}
@@ -71,8 +73,8 @@ export default function HomePage() {
         </div>
         <div className="grid cats">
           {CATEGORIES.map((category) => (
-            <Link key={category.slug} href={`/categories/${category.slug}`} className="cat">
-              <span className="swatch" style={{ background: category.color }} />
+            <Link key={category.slug} href={`/categories/${category.slug}`} className="cat" style={{ ["--accent" as string]: category.color }}>
+              <span className="cat-mark" style={{ background: category.color }}>{category.mark}</span>
               <div>
                 <b>{category.name}</b>
                 <p className="muted">{category.blurb}</p>
@@ -90,8 +92,8 @@ export default function HomePage() {
         </div>
         <div className="grid cards">
           {mostLoved(4).map((item) => (
-              <ItemCard key={item.slug} item={item} />
-            ))}
+            <ItemCard key={item.slug} item={item} />
+          ))}
         </div>
       </section>
     </div>

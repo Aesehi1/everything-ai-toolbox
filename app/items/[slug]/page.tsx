@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ItemActions } from "@/components/ItemActions";
-import { allItems, formatCount, itemBySlug } from "@/lib/catalog";
-import { categoryBySlug } from "@/lib/types";
+import { allItems, catalog, formatCount, itemBySlug, originLabel } from "@/lib/catalog";
+import { categoryBySlug, itemCategories } from "@/lib/types";
 
 export function generateStaticParams() {
   return allItems().map((item) => ({ slug: item.slug }));
@@ -21,12 +22,22 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = itemBySlug(slug);
   if (!item) notFound();
-  const category = categoryBySlug(item.category);
+  const categories = itemCategories(item)
+    .map((categorySlug) => categoryBySlug(categorySlug))
+    .filter((category) => category != null);
+  const posts = item.sourcePosts ?? [];
   return (
     <div className="shell detail">
       <article className="panel">
-        <p className="kicker">{category?.name}</p>
+        <p className="kicker">{item.resourceType} · {originLabel(item)}</p>
         <h1 className="page-title">{item.name}</h1>
+        <div className="meta" style={{ margin: "12px 0 8px" }}>
+          {categories.map((category) => (
+            <Link key={category.slug} href={`/categories/${category.slug}`} className="tag" style={{ borderColor: category.color, color: category.color }}>
+              {category.name}
+            </Link>
+          ))}
+        </div>
         <h2>What it does</h2>
         <p>{item.summary}</p>
         <h2>Who it&apos;s for</h2>
@@ -52,15 +63,37 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         {item.popularity.xPostUrl ? (
           <p>
             <a href={item.popularity.xPostUrl} target="_blank" rel="noreferrer">
-              Original X post
+              Best X post
             </a>
           </p>
         ) : null}
         <h2>Popularity</h2>
         {item.popularity.githubStars != null ? <p className="muted">GitHub stars: {formatCount(item.popularity.githubStars)}</p> : null}
-        {item.popularity.xViews ? <p className="muted">X views: {formatCount(item.popularity.xViews)}</p> : null}
-        {item.popularity.xLikes ? <p className="muted">X likes: {formatCount(item.popularity.xLikes)}</p> : null}
-        <p className="muted">Metrics gathered: {item.popularity.xGatheredAt || item.popularity.gatheredAt || item.updated}</p>
+        {item.popularity.xViews ? <p className="muted">Weighted X views: {formatCount(item.popularity.xViews)}</p> : null}
+        {item.popularity.xViewsRaw && item.popularity.xViewsRaw !== item.popularity.xViews ? (
+          <p className="muted">Raw X views before roundup split: {formatCount(item.popularity.xViewsRaw)}</p>
+        ) : null}
+        {item.popularity.xLikes ? <p className="muted">Weighted X likes: {formatCount(item.popularity.xLikes)}</p> : null}
+        <p className="muted">X snapshot: {item.popularity.xGatheredAt || catalog.xDataGatheredAt}</p>
+        <p className="muted">Catalog date: {item.popularity.gatheredAt || catalog.generatedAt}</p>
+        {posts.length > 0 ? (
+          <>
+            <h2>X posts</h2>
+            <ul className="post-list">
+              {posts.slice(0, 8).map((post) => (
+                <li key={post.url}>
+                  <a href={post.url} target="_blank" rel="noreferrer">
+                    {post.author ? `@${post.author}` : "X post"}
+                  </a>
+                  <span className="muted">
+                    {post.created_at ? ` · ${post.created_at.slice(0, 10)}` : ""}
+                    {post.views ? ` · ${formatCount(post.views)} views` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <h2>Goals</h2>
         <div className="meta">
           {item.goals.map((goal) => (

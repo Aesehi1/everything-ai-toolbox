@@ -30,7 +30,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="shell">
-        Everything AI collects public AI resources and links back to the original source. Metrics are snapshots, not live counters.
+        Everything AI collects public AI resources and links back to the original source. Metrics are snapshots, not live counters. X data gathered 2026-12-27.
       </div>
     </footer>
   );
