@@ -22,7 +22,7 @@ npm start
 
 Search works without a paid API. Every item is tagged with goals, categories, resource type, use cases, and keywords. The matcher expands synonyms (`inbox` → `gmail`, `writing` → `humanize`, `game` → `godot`) and goal phrases such as “make my writing sound less like AI”, “build a game with AI”, and “make my site look less generic”.
 
-Optional re-rank: set `OPENAI_API_KEY` or `XAI_API_KEY` and `POST /api/rerank` with `{ "query": "..." }`. If no key is present, the route returns the local ranking.
+`POST /api/rerank` returns the same local ranking. Search does not call a paid model API.
 
 ## Catalog
 
