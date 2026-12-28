@@ -42,3 +42,5 @@ next-env.d.ts
 
 # refresh output
 /data/awesome-candidates.json
+__pycache__/
+*.pyc
