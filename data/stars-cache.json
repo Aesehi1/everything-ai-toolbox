@@ -1,0 +1,762 @@
+{
+  "anthropics/skills": {
+    "stars": 212766,
+    "description": "Public repository for Agent Skills",
+    "pushedAt": "2026-12-22T19:50:01Z"
+  },
+  "ComposioHQ/awesome-claude-skills": {
+    "stars": 82314,
+    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+    "pushedAt": "2026-09-18T07:16:11Z"
+  },
+  "obra/superpowers": {
+    "stars": 344439,
+    "description": "An agentic skills framework & software development methodology that works.",
+    "pushedAt": "2026-12-25T21:18:50Z"
+  },
+  "csml-rpi/AI-CFD-Scientist": {
+    "stars": 110,
+    "description": "End-to-end agentic CFD research pipeline covering ideation, OpenFOAM verification, cross-case analysis, and manuscript drafting.",
+    "pushedAt": "2026-12-26T20:01:43Z"
+  },
+  "AaronBergman/claude-free-time": {
+    "stars": 0,
+    "description": "A Claude Code skill: when your Claude subscription is about to reset with allowance unused, give that time to the models you use, with no task, inside a self-tested sandbox.",
+    "pushedAt": "2026-12-12T10:47:01Z"
+  },
+  "alirezarezvani/claude-skills": {
+    "stars": 31671,
+    "description": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents \u2014 engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills.",
+    "pushedAt": "2026-12-05T05:05:04Z"
+  },
+  "hesreallyhim/awesome-claude-code": {
+    "stars": 60841,
+    "description": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins",
+    "pushedAt": "2026-12-27T03:07:31Z"
+  },
+  "openai/codex": {
+    "stars": 140291,
+    "description": "Coding agent that runs in your terminal",
+    "pushedAt": "2026-12-27T20:34:00Z"
+  },
+  "composio-community/awesome-codex-skills": {
+    "stars": 17683,
+    "description": "A curated list of practical Codex skills for automating workflows across the Codex CLI and API.",
+    "pushedAt": "2026-07-26T01:14:54Z"
+  },
+  "qiwihui/pstack-all": {
+    "stars": 47,
+    "description": null,
+    "pushedAt": "2026-12-21T08:35:54Z"
+  },
+  "modelcontextprotocol/servers": {
+    "stars": 93214,
+    "description": "Model Context Protocol Reference Servers",
+    "pushedAt": "2026-12-26T01:33:07Z"
+  },
+  "github/github-mcp-server": {
+    "stars": 35585,
+    "description": "GitHub's official MCP Server",
+    "pushedAt": "2026-12-24T16:24:22Z"
+  },
+  "microsoft/playwright-mcp": {
+    "stars": 41538,
+    "description": "Playwright MCP server",
+    "pushedAt": "2026-12-26T00:58:04Z"
+  },
+  "upstash/context7": {
+    "stars": 67009,
+    "description": "Context7 Platform -- Up-to-date docs for AI agents",
+    "pushedAt": "2026-12-25T16:15:26Z"
+  },
+  "firecrawl/firecrawl": {
+    "stars": 224332,
+    "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "pushedAt": "2026-12-26T04:02:45Z"
+  },
+  "supabase/mcp": {
+    "stars": 3076,
+    "description": "Connect Supabase to your AI assistants",
+    "pushedAt": "2026-12-24T06:03:36Z"
+  },
+  "makenotion/notion-mcp-server": {
+    "stars": 4761,
+    "description": "Official Notion MCP Server",
+    "pushedAt": "2026-12-18T18:30:48Z"
+  },
+  "punkpeye/awesome-mcp-servers": {
+    "stars": 99629,
+    "description": "A collection of MCP servers.",
+    "pushedAt": "2026-12-23T01:38:15Z"
+  },
+  "browser-use/browser-use": {
+    "stars": 124468,
+    "description": "Stealth browser infrastructure for AI agents.",
+    "pushedAt": "2026-12-26T16:58:17Z"
+  },
+  "OpenHands/OpenHands": {
+    "stars": 96452,
+    "description": "\ud83d\ude4c OpenHands: AI-Driven Development",
+    "pushedAt": "2026-12-27T00:04:12Z"
+  },
+  "aaif-goose/goose": {
+    "stars": 58267,
+    "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+    "pushedAt": "2026-12-25T17:30:48Z"
+  },
+  "crewAIInc/crewAI": {
+    "stars": 62286,
+    "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+    "pushedAt": "2026-12-27T05:37:12Z"
+  },
+  "langchain-ai/langgraph": {
+    "stars": 46849,
+    "description": "Build resilient agents.",
+    "pushedAt": "2026-12-27T00:29:08Z"
+  },
+  "openai/openai-agents-python": {
+    "stars": 31593,
+    "description": "A lightweight, powerful framework for multi-agent workflows",
+    "pushedAt": "2026-12-27T03:55:39Z"
+  },
+  "cline/cline": {
+    "stars": 72382,
+    "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+    "pushedAt": "2026-12-23T21:24:18Z"
+  },
+  "Aider-AI/aider": {
+    "stars": 50623,
+    "description": "aider is AI pair programming in your terminal",
+    "pushedAt": "2026-05-22T14:02:20Z"
+  },
+  "e2b-dev/e2b": {
+    "stars": 15393,
+    "description": "Open-source, secure environment with real-world tools for enterprise-grade agents.",
+    "pushedAt": "2026-12-26T07:16:54Z"
+  },
+  "anthropics/claude-code": {
+    "stars": 160599,
+    "description": "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflows - all through natural language commands.",
+    "pushedAt": "2026-12-27T01:34:58Z"
+  },
+  "n8n-io/n8n": {
+    "stars": 215685,
+    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "pushedAt": "2026-12-27T02:41:31Z"
+  },
+  "activepieces/activepieces": {
+    "stars": 26327,
+    "description": "AI Agents & MCPs & AI Workflow Automation \u2022 (~400 MCP servers for AI agents) \u2022 AI Automation / AI Agent with MCPs \u2022 AI Workflows & AI Agents \u2022 MCPs for AI Agents",
+    "pushedAt": "2026-12-26T22:39:30Z"
+  },
+  "huginn/huginn": {
+    "stars": 50918,
+    "description": "Create agents that monitor and act on your behalf.  Your agents are standing by!",
+    "pushedAt": "2026-12-26T17:51:59Z"
+  },
+  "windmill-labs/windmill": {
+    "stars": 19273,
+    "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n.",
+    "pushedAt": "2026-12-27T05:18:08Z"
+  },
+  "f/prompts.chat": {
+    "stars": 181638,
+    "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source \u2014 self-host for your organization with complete privacy.",
+    "pushedAt": "2026-12-24T07:09:33Z"
+  },
+  "ollama/ollama": {
+    "stars": 191618,
+    "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+    "pushedAt": "2026-12-27T22:04:23Z"
+  },
+  "vllm-project/vllm": {
+    "stars": 99670,
+    "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+    "pushedAt": "2026-12-27T05:20:54Z"
+  },
+  "ggml-org/llama.cpp": {
+    "stars": 140974,
+    "description": "LLM inference in C/C++",
+    "pushedAt": "2026-12-27T18:07:39Z"
+  },
+  "open-webui/open-webui": {
+    "stars": 162209,
+    "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+    "pushedAt": "2026-12-25T03:42:03Z"
+  },
+  "huggingface/transformers": {
+    "stars": 170415,
+    "description": "\ud83e\udd17 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+    "pushedAt": "2026-12-26T22:49:47Z"
+  },
+  "Comfy-Org/ComfyUI": {
+    "stars": 153210,
+    "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+    "pushedAt": "2026-12-27T00:13:39Z"
+  },
+  "deepseek-ai/DeepInfer": {
+    "stars": 28257,
+    "description": "DeepInfer: High-performance, large-scale inference framework for DeepSeek models",
+    "pushedAt": "2026-12-16T04:18:04Z"
+  },
+  "deepseek-ai/deepseek-harness": {
+    "stars": 300835,
+    "description": "DeepSeek Harness: Everything is a Plugin.",
+    "pushedAt": "2026-12-26T16:13:33Z"
+  },
+  "benchflow-ai/awesome-evals": {
+    "stars": 1460,
+    "description": "A curated, non-BS library of the best resources for building and evaluating AI agents \u2014 papers, blogs, talks, tools, benchmarks. Maintained by BenchFlow.",
+    "pushedAt": "2026-12-09T11:17:35Z"
+  },
+  "langgenius/dify": {
+    "stars": 163782,
+    "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "pushedAt": "2026-12-27T05:01:58Z"
+  },
+  "FlowiseAI/Flowise": {
+    "stars": 55626,
+    "description": "Build AI Agents, Visually",
+    "pushedAt": "2026-08-13T12:38:19Z"
+  },
+  "langflow-ai/langflow": {
+    "stars": 157540,
+    "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+    "pushedAt": "2026-12-27T00:23:53Z"
+  },
+  "dair-ai/Prompt-Engineering-Guide": {
+    "stars": 81022,
+    "description": "\ud83d\udc19 Guides, papers, lessons, notebooks and resources for prompt engineering, context engineering, RAG, and AI Agents.",
+    "pushedAt": "2026-03-11T20:09:13Z"
+  },
+  "anthropics/claude-cookbooks": {
+    "stars": 56883,
+    "description": "A collection of notebooks/recipes showcasing some fun and effective ways of using Claude.",
+    "pushedAt": "2026-12-22T18:36:35Z"
+  },
+  "microsoft/autogen": {
+    "stars": 62047,
+    "description": "A programming framework for agentic AI",
+    "pushedAt": "2026-11-12T10:19:36Z"
+  },
+  "FoundationAgents/MetaGPT": {
+    "stars": 71871,
+    "description": "\ud83c\udf1f The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming",
+    "pushedAt": "2026-01-21T10:12:33Z"
+  },
+  "Significant-Gravitas/AutoGPT": {
+    "stars": 188748,
+    "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
+    "pushedAt": "2026-12-27T05:07:20Z"
+  },
+  "continuedev/continue": {
+    "stars": 36743,
+    "description": "open-source coding agent",
+    "pushedAt": "2026-12-24T07:39:23Z"
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+    "stars": 64816,
+    "description": "Chrome DevTools for coding agents",
+    "pushedAt": "2026-12-25T12:44:42Z"
+  },
+  "getsentry/toolkit": {
+    "stars": 1017,
+    "description": "Agentic tooling for Sentry",
+    "pushedAt": "2026-12-26T09:04:43Z"
+  },
+  "stripe/ai": {
+    "stars": 2172,
+    "description": "One-stop shop for building AI-powered products and businesses with Stripe.",
+    "pushedAt": "2026-12-24T20:11:38Z"
+  },
+  "googleapis/mcp-toolbox": {
+    "stars": 17369,
+    "description": "MCP Toolbox for Databases is an open source MCP server for databases.",
+    "pushedAt": "2026-12-25T14:59:35Z"
+  },
+  "cloudflare/mcp-server-cloudflare": {
+    "stars": 4557,
+    "description": "Product specific Cloudflare MCP servers",
+    "pushedAt": "2026-12-21T10:57:48Z"
+  },
+  "awslabs/mcp": {
+    "stars": 10068,
+    "description": "Open source MCP Servers for AWS",
+    "pushedAt": "2026-12-24T01:55:17Z"
+  },
+  "mongodb-js/mongodb-mcp-server": {
+    "stars": 1176,
+    "description": "A Model Context Protocol server to connect to MongoDB databases and MongoDB Atlas Clusters.",
+    "pushedAt": "2026-12-25T23:02:40Z"
+  },
+  "exa-labs/exa-mcp-server": {
+    "stars": 5375,
+    "description": "Exa MCP for web search and web crawling!",
+    "pushedAt": "2026-12-19T03:34:34Z"
+  },
+  "brave/brave-search-mcp-server": {
+    "stars": 1667,
+    "description": null,
+    "pushedAt": "2026-12-20T01:10:00Z"
+  },
+  "GLips/Figma-Context-MCP": {
+    "stars": 16499,
+    "description": "MCP server to provide Figma layout information to AI coding agents like Cursor",
+    "pushedAt": "2026-12-20T06:26:13Z"
+  },
+  "sooperset/mcp-atlassian": {
+    "stars": 6248,
+    "description": "MCP server for Atlassian tools (Confluence, Jira)",
+    "pushedAt": "2026-12-27T16:14:11Z"
+  },
+  "korotovsky/slack-mcp-server": {
+    "stars": 1938,
+    "description": "The most powerful MCP Slack Server with no permission requirements, Apps support, GovSlack, DMs, Group DMs and smart history fetch logic.",
+    "pushedAt": "2026-07-16T17:14:22Z"
+  },
+  "jerhadf/linear-mcp-server": {
+    "stars": 347,
+    "description": "A server that integrates Linear's project management system with the Model Context Protocol (MCP) to allow LLMs to interact with Linear.",
+    "pushedAt": "2025-05-01T19:45:31Z"
+  },
+  "firecrawl/firecrawl-mcp-server": {
+    "stars": 8152,
+    "description": "Official Firecrawl MCP server, the context API for AI agents: search, scrape, and interact with the web, plus parse, crawl, map, Agent and Monitor, from any MCP client.",
+    "pushedAt": "2026-12-26T10:17:33Z"
+  },
+  "enescingoz/awesome-n8n-templates": {
+    "stars": 26989,
+    "description": "280+ free n8n automation templates \u2014 ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG   chatbots, email automation, social media, DevOps, and document processing. The largest open-source n8n template collection.",
+    "pushedAt": "2026-09-12T13:00:32Z"
+  },
+  "Zie619/n8n-workflows": {
+    "stars": 57707,
+    "description": "all of the workflows of n8n i could find (also from the site itself)",
+    "pushedAt": "2026-06-24T14:16:03Z"
+  },
+  "anomalyco/opencode": {
+    "stars": 236615,
+    "description": "The open source coding agent.",
+    "pushedAt": "2026-12-26T20:31:21Z"
+  },
+  "google-gemini/gemini-cli": {
+    "stars": 110295,
+    "description": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+    "pushedAt": "2026-12-24T01:27:37Z"
+  },
+  "SWE-agent/SWE-agent": {
+    "stars": 21047,
+    "description": "SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can also be employed for offensive cybersecurity or competitive coding challenges. [NeurIPS 2024] ",
+    "pushedAt": "2026-12-21T23:24:58Z"
+  },
+  "assafelovic/gpt-researcher": {
+    "stars": 31361,
+    "description": "An autonomous agent that conducts deep research on any data using any LLM providers",
+    "pushedAt": "2026-12-26T11:31:33Z"
+  },
+  "mem0ai/mem0": {
+    "stars": 71023,
+    "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+    "pushedAt": "2026-12-16T11:30:24Z"
+  },
+  "letta-ai/letta": {
+    "stars": 25836,
+    "description": "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
+    "pushedAt": "2026-10-18T22:28:04Z"
+  },
+  "pydantic/pydantic-ai": {
+    "stars": 21956,
+    "description": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
+    "pushedAt": "2026-12-27T02:55:15Z"
+  },
+  "huggingface/smolagents": {
+    "stars": 30996,
+    "description": "\ud83e\udd17 smolagents: a barebones library for agents that think in code.",
+    "pushedAt": "2026-12-24T08:59:24Z"
+  },
+  "Mintplex-Labs/anything-llm": {
+    "stars": 69665,
+    "description": "Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience ",
+    "pushedAt": "2026-12-24T05:06:15Z"
+  },
+  "janhq/jan": {
+    "stars": 46915,
+    "description": "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer.",
+    "pushedAt": "2026-11-23T07:01:13Z"
+  },
+  "unslothai/unsloth": {
+    "stars": 85379,
+    "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+    "pushedAt": "2026-12-27T06:21:45Z"
+  },
+  "langfuse/langfuse": {
+    "stars": 39092,
+    "description": "\ud83e\udea2 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+    "pushedAt": "2026-12-26T03:26:56Z"
+  },
+  "stanfordnlp/dspy": {
+    "stars": 39685,
+    "description": "DSPy: The framework for programming\u2014not prompting\u2014language models",
+    "pushedAt": "2026-12-26T21:50:35Z"
+  },
+  "BerriAI/litellm": {
+    "stars": 66212,
+    "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+    "pushedAt": "2026-12-27T11:18:18Z"
+  },
+  "LibreChat-AI/LibreChat": {
+    "stars": 48635,
+    "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+    "pushedAt": "2026-12-27T04:41:03Z"
+  },
+  "lobehub/lobehub": {
+    "stars": 86954,
+    "description": "\ud83e\udd2f LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
+    "pushedAt": "2026-12-27T01:29:33Z"
+  },
+  "deepseek-ai/DeepSeek-V3": {
+    "stars": 105071,
+    "description": null,
+    "pushedAt": "2025-08-28T03:24:37Z"
+  },
+  "deepseek-ai/DeepSeek-R1": {
+    "stars": 92115,
+    "description": null,
+    "pushedAt": "2025-06-27T08:35:54Z"
+  },
+  "QwenLM/Qwen3": {
+    "stars": 27838,
+    "description": "Qwen3 is the large language model series developed by Qwen team, Alibaba Group.",
+    "pushedAt": "2026-01-09T03:05:47Z"
+  },
+  "sgl-project/sglang": {
+    "stars": 40235,
+    "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+    "pushedAt": "2026-12-27T09:45:22Z"
+  },
+  "langchain-ai/langchain": {
+    "stars": 151227,
+    "description": "The agent engineering platform.",
+    "pushedAt": "2026-12-27T00:06:30Z"
+  },
+  "run-llama/llama_index": {
+    "stars": 53412,
+    "description": "LlamaIndex is the document processing platform for AI",
+    "pushedAt": "2026-12-22T22:04:05Z"
+  },
+  "triggerdotdev/trigger.dev": {
+    "stars": 17023,
+    "description": "Trigger.dev \u2013 build and deploy durable AI agents and workflows",
+    "pushedAt": "2026-12-23T12:13:03Z"
+  },
+  "automatisch/automatisch": {
+    "stars": 14064,
+    "description": "The open source Zapier alternative. Build workflow automation without spending time and money.",
+    "pushedAt": "2026-02-11T19:53:04Z"
+  },
+  "PrefectHQ/fastmcp": {
+    "stars": 29141,
+    "description": "\ud83d\ude80 The fast, Pythonic way to build MCP servers and clients.",
+    "pushedAt": "2026-12-27T09:42:37Z"
+  },
+  "jlowin/fastmcp": {
+    "stars": 29137,
+    "description": "\ud83d\ude80 The fast, Pythonic way to build MCP servers and clients.",
+    "pushedAt": "2026-12-27T03:42:26Z"
+  },
+  "modelcontextprotocol/python-sdk": {
+    "stars": 25270,
+    "description": "The official Python SDK for Model Context Protocol servers and clients",
+    "pushedAt": "2026-12-23T10:42:02Z"
+  },
+  "modelcontextprotocol/typescript-sdk": {
+    "stars": 14007,
+    "description": "The official TypeScript SDK for Model Context Protocol servers and clients",
+    "pushedAt": "2026-12-24T16:11:01Z"
+  },
+  "lastmile-ai/mcp-agent": {
+    "stars": 8614,
+    "description": "Build effective agents using Model Context Protocol and simple workflow patterns",
+    "pushedAt": "2026-01-25T16:35:16Z"
+  },
+  "wong2/awesome-mcp-servers": {
+    "stars": 4437,
+    "description": "A curated list of Model Context Protocol (MCP) servers",
+    "pushedAt": "2026-07-13T12:44:30Z"
+  },
+  "appcypher/awesome-mcp-servers": {
+    "stars": 5870,
+    "description": "Awesome MCP Servers - A curated list of Model Context Protocol servers",
+    "pushedAt": "2026-05-06T08:04:35Z"
+  },
+  "travisvn/awesome-claude-skills": {
+    "stars": 16211,
+    "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows \u2014 particularly Claude Code",
+    "pushedAt": "2026-04-28T19:30:24Z"
+  },
+  "BehiSecc/awesome-claude-skills": {
+    "stars": 10582,
+    "description": "A curated list of Claude Skills.",
+    "pushedAt": "2026-11-02T12:16:33Z"
+  },
+  "openai/openai-cookbook": {
+    "stars": 78765,
+    "description": "Examples and guides for using the OpenAI API",
+    "pushedAt": "2026-12-27T09:59:43Z"
+  },
+  "anthropics/prompt-eng-interactive-tutorial": {
+    "stars": 40999,
+    "description": "Anthropic's Interactive Prompt Engineering Tutorial",
+    "pushedAt": "2026-12-21T18:17:46Z"
+  },
+  "microsoft/promptflow": {
+    "stars": 11298,
+    "description": "Build high-quality LLM apps - from prototyping, testing to production deployment and monitoring.",
+    "pushedAt": "2026-11-22T21:33:23Z"
+  },
+  "guidance-ai/guidance": {
+    "stars": 21834,
+    "description": "A guidance language for controlling large language models.",
+    "pushedAt": "2026-05-21T17:08:04Z"
+  },
+  "dottxt-ai/outlines": {
+    "stars": 16074,
+    "description": "Structured Outputs",
+    "pushedAt": "2026-12-01T20:01:07Z"
+  },
+  "567-labs/instructor": {
+    "stars": 14224,
+    "description": "structured outputs for llms ",
+    "pushedAt": "2026-12-22T21:56:15Z"
+  },
+  "zylon-ai/private-gpt": {
+    "stars": 57702,
+    "description": "Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compatible inference server.",
+    "pushedAt": "2026-12-23T08:12:41Z"
+  },
+  "nomic-ai/gpt4all": {
+    "stars": 77342,
+    "description": "GPT4All: Run Local LLMs on Any Device. Open-source and available for commercial use.",
+    "pushedAt": "2025-05-27T20:05:19Z"
+  },
+  "mudler/LocalAI": {
+    "stars": 51176,
+    "description": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
+    "pushedAt": "2026-12-27T21:41:36Z"
+  },
+  "mozilla-ai/llamafile": {
+    "stars": 26986,
+    "description": "Distribute and run LLMs with a single file.",
+    "pushedAt": "2026-12-21T22:24:33Z"
+  },
+  "oobabooga/textgen": {
+    "stars": 47767,
+    "description": "Open-source desktop app for local LLMs. Text, vision, tool-calling, OpenAI/Anthropic-compatible API. 100% private.",
+    "pushedAt": "2026-08-17T17:38:16Z"
+  },
+  "openai/whisper": {
+    "stars": 116256,
+    "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+    "pushedAt": "2026-08-31T17:19:19Z"
+  },
+  "ggml-org/whisper.cpp": {
+    "stars": 56499,
+    "description": "Port of OpenAI's Whisper model in C/C++",
+    "pushedAt": "2026-12-11T11:43:49Z"
+  },
+  "SYSTRAN/faster-whisper": {
+    "stars": 27848,
+    "description": "Faster Whisper transcription with CTranslate2",
+    "pushedAt": "2026-12-21T12:13:34Z"
+  },
+  "axolotl-ai-cloud/axolotl": {
+    "stars": 12827,
+    "description": "Go ahead and axolotl questions",
+    "pushedAt": "2026-12-25T18:23:23Z"
+  },
+  "confident-ai/deepeval": {
+    "stars": 20499,
+    "description": "The LLM Evaluation Framework",
+    "pushedAt": "2026-12-27T05:54:08Z"
+  },
+  "Arize-ai/phoenix": {
+    "stars": 12825,
+    "description": "AI Observability & Evaluation",
+    "pushedAt": "2026-12-26T13:17:07Z"
+  },
+  "vibrantlabsai/ragas": {
+    "stars": 16701,
+    "description": "Supercharge Your LLM Application Evaluations \ud83d\ude80",
+    "pushedAt": "2026-11-14T03:06:20Z"
+  },
+  "deepset-ai/haystack": {
+    "stars": 27334,
+    "description": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.",
+    "pushedAt": "2026-12-25T14:23:01Z"
+  },
+  "camel-ai/camel": {
+    "stars": 18168,
+    "description": "\ud83d\udc2b CAMEL: The first and the best multi-agent framework. Finding the Scaling Law of Agents. https://www.camel-ai.org",
+    "pushedAt": "2026-12-21T12:47:53Z"
+  },
+  "ag2ai/ag2": {
+    "stars": 5154,
+    "description": "AG2 (formerly AutoGen): The Open-Source AgentOS.Join us at: https://discord.gg/sNGSwQME3x",
+    "pushedAt": "2026-12-27T19:37:13Z"
+  },
+  "microsoft/semantic-kernel": {
+    "stars": 28918,
+    "description": "Integrate cutting-edge LLM technology quickly and easily into your apps",
+    "pushedAt": "2026-12-25T14:45:01Z"
+  },
+  "khoj-ai/khoj": {
+    "stars": 38549,
+    "description": "Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)",
+    "pushedAt": "2026-12-20T06:51:54Z"
+  },
+  "stanford-oval/storm": {
+    "stars": 32097,
+    "description": "An LLM-powered knowledge curation system that researches a topic and generates a full-length report with citations.",
+    "pushedAt": "2025-09-30T18:07:21Z"
+  },
+  "reworkd/AgentGPT": {
+    "stars": 36260,
+    "description": "\ud83e\udd16 Assemble, configure, and deploy autonomous AI Agents in your browser.",
+    "pushedAt": "2025-04-29T01:19:32Z"
+  },
+  "AntonOsika/gpt-engineer": {
+    "stars": 54894,
+    "description": "CLI platform to experiment with codegen. Precursor to: https://lovable.dev",
+    "pushedAt": "2025-05-14T10:15:10Z"
+  },
+  "deepseek-ai/FlashMLA": {
+    "stars": 13385,
+    "description": "FlashMLA: Efficient Multi-head Latent Attention Kernels",
+    "pushedAt": "2026-12-02T08:27:58Z"
+  },
+  "SamuelZ12/research-sources": {
+    "stars": 818,
+    "description": "Lets AI agents read what web search misses on X, Reddit and more",
+    "pushedAt": "2026-12-27T11:18:04Z"
+  },
+  "UKGovernmentBEIS/inspect_ai": {
+    "stars": 3683,
+    "description": "Inspect: A framework for large language model evaluations",
+    "pushedAt": "2026-12-27T02:42:07Z"
+  },
+  "max-sixty/worktrunk": {
+    "stars": 13155,
+    "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows",
+    "pushedAt": "2026-12-26T13:17:20Z"
+  },
+  "figma/mcp-server-guide": {
+    "stars": 2668,
+    "description": "A guide on how to use the Figma MCP server",
+    "pushedAt": "2026-12-17T19:42:08Z"
+  },
+  "21st-dev/magic-mcp": {
+    "stars": 7282,
+    "description": "Give your agent taste. The 21st MCP server for your editor, formerly Magic MCP: find real UI with its code, show options, check the UI your agent wrote",
+    "pushedAt": "2026-12-25T22:36:26Z"
+  },
+  "redis/mcp-redis": {
+    "stars": 654,
+    "description": "The official Redis MCP Server is a natural language interface designed for agentic applications to manage and search data in Redis efficiently",
+    "pushedAt": "2026-12-21T09:07:05Z"
+  },
+  "grafana/mcp-grafana": {
+    "stars": 3823,
+    "description": "MCP server for Grafana",
+    "pushedAt": "2026-12-27T00:36:51Z"
+  },
+  "hashicorp/terraform-mcp-server": {
+    "stars": 1576,
+    "description": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
+    "pushedAt": "2026-12-21T19:11:13Z"
+  },
+  "docker/mcp-gateway": {
+    "stars": 1673,
+    "description": "docker mcp CLI plugin / MCP Gateway",
+    "pushedAt": "2026-11-19T17:01:41Z"
+  },
+  "elastic/mcp-server-elasticsearch": {
+    "stars": 753,
+    "description": null,
+    "pushedAt": "2026-12-23T15:48:06Z"
+  },
+  "chroma-core/chroma-mcp": {
+    "stars": 606,
+    "description": "A Model Context Protocol (MCP) server implementation that provides database capabilities for Chroma",
+    "pushedAt": "2025-09-17T20:20:13Z"
+  },
+  "qdrant/mcp-server-qdrant": {
+    "stars": 1590,
+    "description": "An official Qdrant Model Context Protocol (MCP) server implementation",
+    "pushedAt": "2026-12-22T18:13:09Z"
+  },
+  "pinecone-io/pinecone-mcp": {
+    "stars": 72,
+    "description": "Connect your Pinecone projects to Cursor, Claude, and other AI assistants",
+    "pushedAt": "2026-12-23T04:37:44Z"
+  },
+  "neo4j-contrib/mcp-neo4j": {
+    "stars": 1000,
+    "description": "Neo4j Labs Model Context Protocol servers",
+    "pushedAt": "2026-09-09T16:31:34Z"
+  },
+  "Azure/azure-mcp": {
+    "stars": 1224,
+    "description": "The Azure MCP Server, bringing the power of Azure to your agents.",
+    "pushedAt": "2026-02-06T15:52:58Z"
+  },
+  "upstash/mcp-server": {
+    "stars": 61,
+    "description": "Upstash Model Context Server",
+    "pushedAt": "2026-12-24T11:05:21Z"
+  },
+  "executeautomation/mcp-playwright": {
+    "stars": 5686,
+    "description": "Playwright Model Context Protocol Server - Tool to automate Browsers and APIs in Claude Desktop, Cline, Cursor IDE and More \ud83d\udd0c",
+    "pushedAt": "2025-12-13T04:28:38Z"
+  },
+  "restyler/awesome-n8n": {
+    "stars": 3016,
+    "description": "Useful n8n resources: list of community nodes and tutorials",
+    "pushedAt": "2026-11-25T13:24:47Z"
+  },
+  "wassupjay/n8n-free-templates": {
+    "stars": 6278,
+    "description": " A curated set of 200+ plug-and-play n8n workflows that fuse classic automation with today\u2019s AI stack\u2014vector DBs, embeddings, and LLMs. Import any JSON, add your creds, hit Activate, and you\u2019re live. Built to demo, prototype, or drop straight into production.",
+    "pushedAt": "2025-08-01T16:55:04Z"
+  },
+  "0xeb/TheBigPromptLibrary": {
+    "stars": 5627,
+    "description": "A collection of prompts, system prompts and LLM instructions",
+    "pushedAt": "2026-11-10T20:07:10Z"
+  },
+  "ai-boost/awesome-prompts": {
+    "stars": 9555,
+    "description": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
+    "pushedAt": "2026-12-27T08:33:41Z"
+  },
+  "LouisShark/chatgpt_system_prompt": {
+    "stars": 10906,
+    "description": "A collection of GPT system prompts and various prompt injection/leaking knowledge.",
+    "pushedAt": "2026-11-09T12:49:08Z"
+  },
+  "promptslab/Awesome-Prompt-Engineering": {
+    "stars": 6505,
+    "description": "This repository contains a hand-curated resources for Prompt Engineering with a focus on Generative Pre-trained Transformer (GPT), ChatGPT, PaLM etc ",
+    "pushedAt": "2026-12-27T12:58:07Z"
+  },
+  "vercel/eve": {
+    "stars": 6329,
+    "description": "The Open Framework for Building Agents",
+    "pushedAt": "2026-12-27T19:05:09Z"
+  },
+  "NousResearch/hermes-agent": {
+    "stars": 276656,
+    "description": "The agent that grows with you",
+    "pushedAt": "2026-12-27T19:58:14Z"
+  }
+}
