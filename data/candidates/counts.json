@@ -1,0 +1,396 @@
+{
+  "generatedAt": "2026-12-28T23:13:15Z",
+  "phase": "count-only",
+  "catalog_current": 1633,
+  "github_strict_filter": "pending enriched GitHub file from user token harvest",
+  "thresholds": {
+    "github_pushed_cutoff": "2025-12-28",
+    "n8n": {
+      "free_only": true,
+      "description_min_chars": 80,
+      "min_nodes": 3,
+      "recency": "createdAt >= 2025-12-28 OR totalViews >= 50",
+      "strict_views_floor": 50,
+      "cluster": "near-duplicate names, keep highest views"
+    },
+    "hf_spaces": {
+      "discovery_likes": 10,
+      "strict_likes": 50,
+      "lastModified_cutoff": "2025-12-28",
+      "needs_title_or_description_or_readme": true
+    },
+    "hf_models": {
+      "discovery_likes": 50,
+      "strict_likes": 500,
+      "lastModified_cutoff": "2025-12-28",
+      "drop_gated": true,
+      "family_cluster_quants": true
+    },
+    "prompts_chat": {
+      "updated_cutoff": "2025-12-28",
+      "description_min_chars": 40,
+      "contentPreview_min_chars": 80,
+      "quality_signal": "voteCount >= 1 OR isFeatured; API viewCount is 0 for every prompt"
+    }
+  },
+  "n8n": {
+    "api_totalWorkflows": 14444,
+    "raw_retrieved": 14179,
+    "unretrieved": 265,
+    "after_near_duplicate_cluster": 13927,
+    "cluster_dropped": 252,
+    "after_content_filters": 7220,
+    "content_filter_drops": {
+      "too-few-nodes": 3497,
+      "dropped-any": 6707,
+      "paid": 1154,
+      "stale-low-views": 2952,
+      "crypto": 326,
+      "nsfw-deepfake": 63,
+      "short-description": 229,
+      "offensive": 5
+    },
+    "after_views_floor_50": 2494,
+    "after_url_resolves": 2494,
+    "url_failures": 0,
+    "after_catalog_dedupe": 2479,
+    "catalog_dedupe_drops": {
+      "catalog-id": 15,
+      "dropped-any": 15
+    },
+    "after_cross_source_dedupe": 2479,
+    "by_category": {
+      "automation-templates": 644,
+      "n8n-workflows": 1835
+    }
+  },
+  "huggingface_spaces": {
+    "raw_likes_ge_10": 9783,
+    "after_strict": 1258,
+    "drops": {
+      "stale": 6194,
+      "dropped-any": 8525,
+      "nsfw-deepfake": 165,
+      "no-description-or-readme": 2,
+      "below-likes": 6550
+    },
+    "after_url_resolves": 1258,
+    "after_catalog_dedupe": 1194,
+    "catalog_dedupe_drops": {
+      "near-name": 64,
+      "dropped-any": 64
+    },
+    "after_cross_source_dedupe": 1170,
+    "by_category": {
+      "open-source-ai-tools": 689,
+      "research-data": 91,
+      "image-video-voice": 226,
+      "mcp-servers": 134,
+      "ai-agents": 20,
+      "memory-rag": 10
+    },
+    "dropped_face_swap_nsfw_uncensored": 24
+  },
+  "huggingface_models": {
+    "raw_likes_ge_50": 9462,
+    "after_strict_before_family_cluster": 505,
+    "after_family_cluster": 491,
+    "drops": {
+      "gated": 650,
+      "dropped-any": 8957,
+      "stale": 5309,
+      "no-readme": 74,
+      "nsfw-deepfake": 88,
+      "below-likes": 8367
+    },
+    "after_url_resolves": 491,
+    "after_catalog_dedupe": 478,
+    "catalog_dedupe_drops": {
+      "url": 1,
+      "near-name": 13,
+      "dropped-any": 13
+    },
+    "after_cross_source_dedupe": 394,
+    "by_category": {
+      "open-source-ai-tools": 317,
+      "memory-rag": 12,
+      "image-video-voice": 65
+    },
+    "note": "Models are weights, not apps. A Models section would be new if these are added.",
+    "dropped_face_swap_nsfw_uncensored": 42
+  },
+  "prompts_chat": {
+    "raw_api": 3866,
+    "raw_csv": 3259,
+    "after_strict": 671,
+    "after_url_resolves": 671,
+    "after_catalog_dedupe": 669,
+    "catalog_dedupe_drops": {
+      "near-name": 2,
+      "dropped-any": 2
+    },
+    "after_cross_source_dedupe": 668,
+    "by_category": {
+      "claude-skills": 75,
+      "image-video-voice": 330,
+      "vibe-coding": 73,
+      "chatgpt-prompts": 152,
+      "research-data": 22,
+      "marketing-growth": 11,
+      "design": 5
+    },
+    "loose_safety_recency_without_vote_floor": 2724,
+    "dropped_face_swap_nsfw_uncensored": 1
+  },
+  "other_prompt_libraries": {
+    "ai_boost_awesome_prompts_csv": 3324,
+    "ai_boost_overlap_with_prompts_chat_titles_or_text": 3141,
+    "ai_boost_unique_after_safety_filters": 157,
+    "ai_boost_note": "Unique leftovers were not given resolving per-prompt URLs in this pass, so they are not in the qualifying total.",
+    "leaked_prompt_repos_excluded": [
+      "LouisShark/chatgpt_system_prompt",
+      "linexjlin/GPTs"
+    ],
+    "anthropic_prompt_library": "Official prompt-library URLs now redirect to prompting best practices; no prompt catalog was returned."
+  },
+  "file_collections_pending_github_enrichment": {
+    "cursor_rules": {
+      "source": "PatrickJS/awesome-cursorrules",
+      "raw_files": 257,
+      "with_real_content": 256,
+      "category_guess": "vibe-coding",
+      "strict_parent_repo": "pending-github-enrichment"
+    },
+    "anthropic_skills": {
+      "source": "anthropics/skills",
+      "raw_skill_md": 20,
+      "excluding_template": 19,
+      "category_guess": "claude-skills",
+      "strict_parent_repo": "pending-github-enrichment"
+    },
+    "openai_skills_deprecated": {
+      "source": "openai/skills",
+      "raw_skill_md": 44,
+      "note": "Repository README says it is deprecated in favor of openai/plugins.",
+      "category_guess": "codex-skills",
+      "strict_parent_repo": "pending-github-enrichment"
+    },
+    "openai_plugins": {
+      "source": "openai/plugins",
+      "raw_skill_md": 571,
+      "with_real_content": 569,
+      "offensive_red_team_dropped": 5,
+      "category_guess": "codex-skills",
+      "strict_parent_repo": "pending-github-enrichment"
+    },
+    "wshobson_agents": {
+      "source": "wshobson/agents",
+      "raw_skill_md": 186,
+      "reverse_engineering_paths": 4,
+      "category_guess": "claude-skills",
+      "strict_parent_repo": "pending-github-enrichment"
+    }
+  },
+  "cross_source_near_name_drops": {
+    "hf-models": 42
+  },
+  "new_non_github_after_dedupe": 4711,
+  "projected_catalog_non_github_only": 6344,
+  "github_raw_unique_repos": 41886,
+  "inaccessible": [
+    "Unauthenticated GitHub API on this agent; user is running token enrichment separately.",
+    "cursor-github MCP unavailable.",
+    "Four awesome-list READMEs returned 404.",
+    "Anthropic prompt library URL no longer serves a prompt catalog.",
+    "n8n API totalWorkflows 14444; pagination returned 14179 unique templates."
+  ],
+  "github_raw_snapshot": {
+    "topic_harvest_complete": false,
+    "topics_harvested": [
+      "claude-skill",
+      "claude-skills",
+      "mcp",
+      "mcp-server",
+      "mcp-servers",
+      "model-context-protocol"
+    ],
+    "topic_totals": {
+      "mcp-server": {
+        "query": "topic:mcp-server",
+        "discovery_floor": 5,
+        "unbounded": 65006,
+        "at_floor": 11236
+      },
+      "mcp-servers": {
+        "query": "topic:mcp-servers",
+        "discovery_floor": 5,
+        "unbounded": 1682,
+        "at_floor": 465
+      },
+      "mcp": {
+        "query": "topic:mcp",
+        "discovery_floor": 20,
+        "unbounded": 175211,
+        "at_floor": 11026
+      },
+      "model-context-protocol": {
+        "query": "topic:model-context-protocol",
+        "discovery_floor": 5,
+        "unbounded": 62429,
+        "at_floor": 8158
+      },
+      "claude-skills": {
+        "query": "topic:claude-skills",
+        "discovery_floor": 3,
+        "unbounded": 26034,
+        "at_floor": 5401
+      },
+      "claude-skill": {
+        "query": "topic:claude-skill",
+        "discovery_floor": 3,
+        "unbounded": 12107,
+        "at_floor": 2170
+      },
+      "agent-skills": {
+        "query": "topic:agent-skills",
+        "discovery_floor": 3,
+        "unbounded": 72562,
+        "at_floor": 13635
+      },
+      "claude-code": {
+        "query": "topic:claude-code",
+        "discovery_floor": 10,
+        "unbounded": 168688,
+        "at_floor": 17379
+      },
+      "codex": {
+        "query": "topic:codex",
+        "discovery_floor": 10,
+        "unbounded": 74593,
+        "at_floor": 9132
+      },
+      "openai-codex": {
+        "query": "topic:openai-codex",
+        "discovery_floor": 3,
+        "unbounded": 4271,
+        "at_floor": 1188
+      },
+      "ai-agent": {
+        "query": "topic:ai-agent",
+        "discovery_floor": 15,
+        "unbounded": 63620,
+        "at_floor": 5026
+      },
+      "ai-agents": {
+        "query": "topic:ai-agents",
+        "discovery_floor": 15,
+        "unbounded": 608959,
+        "at_floor": 13333
+      },
+      "llm": {
+        "query": "topic:llm",
+        "discovery_floor": 50,
+        "unbounded": 230261,
+        "at_floor": 9198
+      },
+      "prompt-engineering": {
+        "query": "topic:prompt-engineering",
+        "discovery_floor": 8,
+        "unbounded": 28947,
+        "at_floor": 3260
+      },
+      "chatgpt-prompts": {
+        "query": "topic:chatgpt-prompt",
+        "discovery_floor": 3,
+        "unbounded": 21,
+        "at_floor": 13
+      },
+      "prompts": {
+        "query": "topic:prompts",
+        "discovery_floor": 15,
+        "unbounded": 3721,
+        "at_floor": 449
+      },
+      "cursor-rules": {
+        "query": "topic:cursor-rules",
+        "discovery_floor": 2,
+        "unbounded": 944,
+        "at_floor": 352
+      },
+      "cursorrules": {
+        "query": "topic:cursorrules",
+        "discovery_floor": 2,
+        "unbounded": 316,
+        "at_floor": 104
+      },
+      "rag": {
+        "query": "topic:rag",
+        "discovery_floor": 25,
+        "unbounded": 83277,
+        "at_floor": 2713
+      },
+      "llmops": {
+        "query": "topic:llmops",
+        "discovery_floor": 10,
+        "unbounded": 4700,
+        "at_floor": 563
+      },
+      "local-llm": {
+        "query": "topic:local-llm",
+        "discovery_floor": 10,
+        "unbounded": 17130,
+        "at_floor": 1520
+      },
+      "ollama": {
+        "query": "topic:ollama",
+        "discovery_floor": 20,
+        "unbounded": 44384,
+        "at_floor": 2037
+      },
+      "n8n": {
+        "query": "topic:n8n",
+        "discovery_floor": 8,
+        "unbounded": 20083,
+        "at_floor": 576
+      },
+      "browser-use": {
+        "query": "topic:browser-use",
+        "discovery_floor": 5,
+        "unbounded": 500,
+        "at_floor": 183
+      },
+      "computer-use": {
+        "query": "topic:computer-use",
+        "discovery_floor": 5,
+        "unbounded": 4237,
+        "at_floor": 956
+      }
+    },
+    "awesome_lists_downloaded": 65,
+    "awesome_lists_404": [
+      "sindresorhus/awesome-chatgpt",
+      "langgenius/awesome-dify-workflow",
+      "alternbits/awesome-ai-devtools",
+      "mobile-next/awesome-mcp-servers"
+    ],
+    "metadata_store_size_at_snapshot": 33340
+  },
+  "github_raw_counts": {
+    "unique_repos": 41886,
+    "from_awesome_lists": 11248,
+    "from_topic_harvest_so_far": 33340,
+    "already_in_catalog_by_repo": 652,
+    "by_category_guess": {
+      "claude-skills": 15004,
+      "mcp-servers": 23903,
+      "open-source-ai-tools": 2062,
+      "ai-agents": 227,
+      "chatgpt-prompts": 397,
+      "research-data": 241,
+      "vibe-coding": 48,
+      "ai-cheat-sheets": 1,
+      "n8n-workflows": 1,
+      "codex-skills": 2
+    }
+  }
+}
