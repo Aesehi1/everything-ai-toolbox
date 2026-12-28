@@ -52,8 +52,8 @@ function ResultsInner() {
             <h2>Top matches</h2>
           </div>
           <div className="grid cards">
-            {hits.slice(0, 6).map((hit) => (
-              <ItemCard key={`top-${hit.item.slug}`} item={hit.item} why={hit.why} />
+            {hits.slice(0, 6).map((hit, index) => (
+              <ItemCard key={`top-${hit.item.slug}`} item={hit.item} why={hit.why} showPick={index === 0} />
             ))}
           </div>
         </section>

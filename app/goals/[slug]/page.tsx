@@ -14,17 +14,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: goal.name, description: goal.blurb };
 }
 
-export default async function GoalPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function GoalPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ sort?: string; type?: string }>;
+}) {
   const { slug } = await params;
   const goal = goalBySlug(slug);
   if (!goal) notFound();
   const items = itemsByGoal(goal.name);
   return (
     <div className="shell page">
-      <p className="kicker">{items.length} entries</p>
+      <p className="page-count">{items.length}</p>
+      <p className="kicker">entries</p>
       <h1 className="page-title">{goal.name}</h1>
       <p className="muted">{goal.blurb}</p>
-      <BrowseList items={items} basePath={`/goals/${slug}`} />
+      <BrowseList items={items} basePath={`/goals/${slug}`} searchParams={searchParams} />
     </div>
   );
 }

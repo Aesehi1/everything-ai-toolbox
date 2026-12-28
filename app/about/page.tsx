@@ -24,7 +24,7 @@ export default function AboutPage() {
       <p className="muted">
         First seen is the earliest X post date we have for an entry. It is the date the tool showed up in these posts, which can be later than the release date.
       </p>
-      <h2>Refresh the data</h2>
+      <h2 className="kicker">Refresh the data</h2>
       <pre className="copybox">{`python3 scripts/refresh_catalog.py
 python3 scripts/build_catalog.py`}</pre>
     </div>

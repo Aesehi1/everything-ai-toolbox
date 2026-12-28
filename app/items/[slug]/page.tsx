@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ItemActions } from "@/components/ItemActions";
+import { ToolPreview } from "@/components/ToolPreview";
 import { allItems, catalog, formatCount, itemBySlug, originLabel } from "@/lib/catalog";
+import { githubRepo } from "@/lib/github";
+import { pickedBecause } from "@/lib/picks";
 import { categoryBySlug, itemCategories } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -26,11 +29,15 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
     .map((categorySlug) => categoryBySlug(categorySlug))
     .filter((category) => category != null);
   const posts = item.sourcePosts ?? [];
+  const repo = githubRepo(item);
+  const note = pickedBecause(item.slug);
   return (
     <div className="shell detail">
       <article className="panel">
         <p className="kicker">{item.resourceType} · {originLabel(item)}{item.isNew ? " · New" : ""}</p>
         <h1 className="page-title">{item.name}</h1>
+        <ToolPreview item={item} size="lg" />
+        {repo ? <p className="repo">{repo}</p> : null}
         <div className="meta" style={{ margin: "12px 0 8px" }}>
           {categories.map((category) => (
             <Link key={category.slug} href={`/categories/${category.slug}`} className="tag">
@@ -38,6 +45,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
             </Link>
           ))}
         </div>
+        {note ? <p className="pick-note">{note}</p> : null}
         <h2>What it does</h2>
         <p>{item.summary}</p>
         <h2>Who it&apos;s for</h2>

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrowseList } from "@/components/BrowseList";
+import { ToolPreview } from "@/components/ToolPreview";
 import { catalog, formatCount, hotInCategory, itemsByCategory } from "@/lib/catalog";
+import { pickedBecause } from "@/lib/picks";
+import { priceMatchFor } from "@/lib/prices";
 import { CATEGORIES, categoryBySlug } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -18,37 +21,75 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ sort?: string; type?: string }>;
+}) {
   const { slug } = await params;
   const category = categoryBySlug(slug);
   if (!category) notFound();
   const items = itemsByCategory(slug);
-  const hot = hotInCategory(slug, 4);
+  const hot = hotInCategory(slug, 5);
+  const featured = hot[0];
+  const match = priceMatchFor(slug);
   return (
     <div className="shell category-page page">
-      <p className="kicker">{items.length} entries</p>
-      <h1 className="page-title">{category.name}</h1>
-      <p className="muted">{category.blurb}</p>
-      <p className="muted">Filter by resource type below. X snapshot {catalog.xDataGatheredAt}.</p>
-      {hot.length > 0 ? (
+      <div className="category-head">
+        <div className="count-block">
+          <p className="page-count">{items.length}</p>
+          <p className="kicker">entries</p>
+        </div>
+        <div className="copy-block">
+          <h1 className="page-title">{category.name}</h1>
+          <p className="cat-line">“{category.line}”</p>
+          <p className="muted">{category.blurb}</p>
+          <p className="muted">Filter by resource type below. X snapshot {catalog.xDataGatheredAt}.</p>
+          {match ? (
+            <div className="price-row">
+              <p>
+                {match.paidName} <s>{match.paidPrice}</s> → here <b>$0</b>
+              </p>
+              <p className="price-alt">
+                <Link href={`/items/${match.freeSlug}`}>{match.freeName}</Link>, {match.freeNote}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      </div>
+      {featured ? (
         <section className="section">
           <div className="section-head">
             <h2>Most discussed on X</h2>
-            <span className="muted">Views, likes, recent posts, and stars</span>
+            <span className="right">Views, likes, recent posts, and stars</span>
           </div>
-          <div className="trend-row">
-            {hot.map((item) => (
-              <Link key={item.slug} href={`/items/${item.slug}`} className="trend">
-                <div className="meta">{item.resourceType}</div>
-                <h3>{item.name}</h3>
-                <strong>{formatCount(item.popularity.xViews)} views</strong>
-                <p className="muted">{item.summary}</p>
-              </Link>
-            ))}
-          </div>
+          <article className="feature">
+            <div>
+              <ToolPreview item={featured} size="lg" />
+              <p className="kicker" style={{ marginTop: 12 }}>{featured.resourceType}{featured.isNew ? " · New" : ""}</p>
+              <h3>
+                <Link href={`/items/${featured.slug}`}>{featured.name}</Link>
+              </h3>
+              <p>{featured.summary}</p>
+              {pickedBecause(featured.slug) ? <p className="pick-note">{pickedBecause(featured.slug)}</p> : null}
+              <p className="muted">{formatCount(featured.popularity.xViews)} views</p>
+            </div>
+            <div className="side-list">
+              {hot.slice(1).map((item, index) => (
+                <Link key={item.slug} href={`/items/${item.slug}`} className="tool-row">
+                  <span className="rank">{String(index + 2).padStart(2, "0")}</span>
+                  <span className="tool-name">{item.name}</span>
+                  <span className="tool-sum">{item.summary}</span>
+                  <span className="tool-stat">{formatCount(item.popularity.xViews)} views</span>
+                </Link>
+              ))}
+            </div>
+          </article>
         </section>
       ) : null}
-      <BrowseList items={items} basePath={`/categories/${slug}`} />
+      <BrowseList items={items} basePath={`/categories/${slug}`} searchParams={searchParams} />
     </div>
   );
 }

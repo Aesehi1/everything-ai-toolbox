@@ -28,7 +28,7 @@ export function SearchBox({ initial = "", large = false }: { initial?: string; l
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Describe the job, such as review a pull request"
+          placeholder="Describe the job"
           aria-label="Search by job"
           autoFocus={large}
         />

@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Newsreader, Source_Sans_3 } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import "./globals.css";
 
-const sans = Source_Sans_3({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const serif = Newsreader({
+const tight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-tight",
 });
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${tight.variable}`}>
       <head>
         <meta property="og:title" content="Everything AI" />
         <meta property="og:image" content="/og.jpg" />
