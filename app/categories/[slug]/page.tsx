@@ -25,19 +25,16 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const items = itemsByCategory(slug);
   const hot = hotInCategory(slug, 4);
   return (
-    <div className="shell category-page" style={{ padding: "32px 0 64px", ["--accent" as string]: category.color }}>
-      <p className="kicker">
-        <span className="cat-mark" style={{ background: category.color }}>{category.mark}</span>
-        {items.length} sourced items
-      </p>
+    <div className="shell category-page page">
+      <p className="kicker">{items.length} entries</p>
       <h1 className="page-title">{category.name}</h1>
       <p className="muted">{category.blurb}</p>
-      <p className="muted">Any resource type can live here. Filter by type below. X snapshot {catalog.xDataGatheredAt}.</p>
+      <p className="muted">Filter by resource type below. X snapshot {catalog.xDataGatheredAt}.</p>
       {hot.length > 0 ? (
         <section className="section">
           <div className="section-head">
-            <h2>Hot on X</h2>
-            <span className="muted">Weighted views, likes, recency, and stars</span>
+            <h2>Most discussed on X</h2>
+            <span className="muted">Views, likes, recent posts, and stars</span>
           </div>
           <div className="trend-row">
             {hot.map((item) => (

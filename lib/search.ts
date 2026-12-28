@@ -192,9 +192,9 @@ function whyFor(item: CatalogItem, query: string): string {
     .filter((term) => term.includes(" ") || term.length >= 4)
     .slice(0, 2);
   const category = CATEGORIES.find((row) => row.slug === item.category)?.name ?? "this catalog";
-  if (!picked.length) return `Why this fits: listed under ${category}.`;
+  if (!picked.length) return `Listed under ${category}.`;
   const terms = picked.map((term) => `“${term}”`).join(" and ");
-  return `Why this fits: matches ${terms} in ${category}.`;
+  return `Matches ${terms} in ${category}.`;
 }
 
 export function searchCatalog(query: string, limit = 40): SearchHit[] {

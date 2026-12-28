@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ItemCard } from "@/components/ItemCard";
 import { SearchBox } from "@/components/SearchBox";
 import { catalog, formatCount, newThisWeek, trendingItems } from "@/lib/catalog";
 import { CATEGORIES, GOALS } from "@/lib/types";
 import type { CatalogItem } from "@/lib/types";
 
-function mostLoved(limit: number): CatalogItem[] {
+function mostStarred(limit: number): CatalogItem[] {
   const seen = new Set<string>();
   const picked: CatalogItem[] = [];
   const ranked = [...catalog.items].sort((a, b) => (b.popularity.githubStars ?? 0) - (a.popularity.githubStars ?? 0));
@@ -21,52 +20,65 @@ function mostLoved(limit: number): CatalogItem[] {
 
 export default function HomePage() {
   const trending = trendingItems(8);
+  const fresh = newThisWeek(8);
   return (
     <div className="shell">
       <section className="hero">
-        <div className="kicker">Goal-first catalog · {catalog.items.length} sourced tools · {CATEGORIES.length} categories</div>
-        <h1>Start with the job, not the tool.</h1>
-        <p>
-          Everything AI is a toolbox for the outcome you want. Search “make my writing sound less like AI”, “build a game with AI”, or “review my pull requests” and get ranked matches across skills, prompts, MCP servers, workflows, and open-source tools.
+        <p className="kicker">{catalog.items.length} entries in {CATEGORIES.length} sections</p>
+        <h1>Find a tool for the job</h1>
+        <p className="lede">
+          Search skills, prompts, MCP servers, workflows, and open-source projects. Each entry says what the tool does and links to the original source.
         </p>
         <SearchBox large />
       </section>
 
       <section className="section">
-        <div className="section-head">
+        <div className="split">
           <div>
-            <h2>Trending</h2>
+            <div className="section-head">
+              <h2>Trending</h2>
+            </div>
             <p className="muted">
-              Ranked by weighted X views, likes, posts from the last four weeks, and GitHub stars. Roundup posts split their views across the resources they name. X snapshot {catalog.xDataGatheredAt}. Catalog {catalog.generatedAt}.
+              Ranked from X views, likes, posts in the last four weeks, and GitHub stars. If one post names several tools, its views are split across those tools. X data from {catalog.xDataGatheredAt}. Catalog dated {catalog.generatedAt}.
             </p>
+            <ol className="index">
+              {trending.map((item, index) => (
+                <li key={item.slug}>
+                  <Link href={`/items/${item.slug}`} className="index-row">
+                    <span className="rank">{index + 1}</span>
+                    <span>
+                      <h3>{item.name}</h3>
+                      <p>{item.summary}</p>
+                    </span>
+                    <span className="stat">{formatCount(item.popularity.xViews)} views{item.isNew ? " · New" : ""}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-        <div className="trend-row">
-          {trending.map((item, index) => (
-            <Link key={item.slug} href={`/items/${item.slug}`} className="trend">
-              <div className="meta">#{index + 1} · {item.origin === "curated" ? "Curated" : "Trending on X"}{item.isNew ? " · New" : ""}</div>
-              <h3>{item.name}</h3>
-              <strong>{formatCount(item.popularity.xViews)} weighted views</strong>
-              <p className="muted">{item.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
           <div>
-            <h2>New this week</h2>
+            <div className="section-head">
+              <h2>New this week</h2>
+              <Link href="/latest">All latest</Link>
+            </div>
             <p className="muted">
-              Items whose earliest known X post is from December 21, 2026 or later. First seen is that post date, not a launch date. Many of these are established tools that were missing from the catalog.
+              First seen on X on or after December 21, 2026. That date is the earliest post we have, which can be later than the day the tool was released.
             </p>
+            <ol className="index">
+              {fresh.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/items/${item.slug}`} className="index-row">
+                    <span className="rank">New</span>
+                    <span>
+                      <h3>{item.name}</h3>
+                      <p>{item.summary}</p>
+                    </span>
+                    <span className="stat">{item.firstSeen}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
-          <Link href="/latest" className="muted">Latest</Link>
-        </div>
-        <div className="grid cards">
-          {newThisWeek(8).map((item) => (
-            <ItemCard key={item.slug} item={item} />
-          ))}
         </div>
       </section>
 
@@ -90,13 +102,10 @@ export default function HomePage() {
         </div>
         <div className="grid cats">
           {CATEGORIES.map((category) => (
-            <Link key={category.slug} href={`/categories/${category.slug}`} className="cat" style={{ ["--accent" as string]: category.color }}>
-              <span className="cat-mark" style={{ background: category.color }}>{category.mark}</span>
-              <div>
-                <b>{category.name}</b>
-                <p className="muted">{category.blurb}</p>
-                <span className="muted">{catalog.counts[category.slug]} items</span>
-              </div>
+            <Link key={category.slug} href={`/categories/${category.slug}`} className="cat">
+              <b>{category.name}</b>
+              <p className="muted">{category.blurb}</p>
+              <span className="muted">{catalog.counts[category.slug]} entries</span>
             </Link>
           ))}
         </div>
@@ -104,14 +113,23 @@ export default function HomePage() {
 
       <section className="section">
         <div className="section-head">
-          <h2>Most loved</h2>
-          <Link href="/categories/open-source-ai-tools?sort=loved" className="muted">See more</Link>
+          <h2>Most starred</h2>
+          <Link href="/categories/open-source-ai-tools?sort=loved">Open-source tools</Link>
         </div>
-        <div className="grid cards">
-          {mostLoved(4).map((item) => (
-            <ItemCard key={item.slug} item={item} />
+        <ol className="index">
+          {mostStarred(6).map((item, index) => (
+            <li key={item.slug}>
+              <Link href={`/items/${item.slug}`} className="index-row">
+                <span className="rank">{index + 1}</span>
+                <span>
+                  <h3>{item.name}</h3>
+                  <p>{item.summary}</p>
+                </span>
+                <span className="stat">{formatCount(item.popularity.githubStars)} stars</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
     </div>
   );

@@ -5,10 +5,9 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-row">
         <Link href="/" className="brand" aria-label="Everything AI home">
-          <span className="mark">EA</span>
           <span className="brand-name">
             <strong>Everything AI</strong>
-            <span>The internet&apos;s AI toolbox</span>
+            <span>Directory of AI tools</span>
           </span>
         </Link>
         <nav className="nav" aria-label="Primary">
@@ -32,7 +31,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="shell">
-        Everything AI collects public AI resources and links back to the original source. Metrics are snapshots, not live counters. X data gathered 2026-12-27.
+        Each entry links to its public source. View and star counts are snapshots from December 27, 2026, not live totals.
       </div>
     </footer>
   );

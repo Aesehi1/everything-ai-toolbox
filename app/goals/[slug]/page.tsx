@@ -20,8 +20,8 @@ export default async function GoalPage({ params }: { params: Promise<{ slug: str
   if (!goal) notFound();
   const items = itemsByGoal(goal.name);
   return (
-    <div className="shell" style={{ padding: "32px 0 64px" }}>
-      <p className="kicker">{items.length} matches</p>
+    <div className="shell page">
+      <p className="kicker">{items.length} entries</p>
       <h1 className="page-title">{goal.name}</h1>
       <p className="muted">{goal.blurb}</p>
       <BrowseList items={items} basePath={`/goals/${slug}`} />

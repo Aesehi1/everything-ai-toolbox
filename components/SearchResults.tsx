@@ -39,8 +39,8 @@ function ResultsInner() {
       <div style={{ margin: "18px 0 8px" }}>
         <SearchBox initial={query} />
       </div>
-      {!query ? <p className="muted">Type an outcome to see ranked matches.</p> : null}
-      {query && hits.length === 0 ? <p className="muted">No matches. Try a shorter goal, like “inbox digest” or “pull request review”.</p> : null}
+      {!query ? <p className="muted">Enter a job to see matching tools.</p> : null}
+      {query && hits.length === 0 ? <p className="muted">No matches for that search. Try fewer words, such as inbox digest or pull request review.</p> : null}
       {query && hits.length > 0 ? (
         <p className="muted">
           {hits.length} matches for “{query}”
@@ -81,7 +81,7 @@ function ResultsInner() {
 
 export function SearchResults() {
   return (
-    <Suspense fallback={<p className="muted">Loading search…</p>}>
+    <Suspense fallback={<p className="muted">Loading search results.</p>}>
       <ResultsInner />
     </Suspense>
   );

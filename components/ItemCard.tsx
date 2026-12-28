@@ -10,9 +10,7 @@ export function ItemCard({ item, why }: { item: CatalogItem; why?: string }) {
     <article className="card">
       <div className="meta">
         {categories.slice(0, 2).map((category) => (
-          <span key={category.slug} className="tag" style={{ borderColor: category.color, color: category.color }}>
-            {category.name}
-          </span>
+          <span key={category.slug} className="tag">{category.name}</span>
         ))}
         <span className="tag">{item.resourceType}</span>
         {item.isNew ? <span className="tag new-badge">New</span> : null}
@@ -23,7 +21,7 @@ export function ItemCard({ item, why }: { item: CatalogItem; why?: string }) {
       </h3>
       <p className="muted">{item.summary.length > 180 ? `${item.summary.slice(0, 177).replace(/\s+\S*$/, "")}…` : item.summary}</p>
       {why ? <p className="why">{why}</p> : null}
-      <div className="meta" style={{ marginTop: 12 }}>
+      <div className="meta" style={{ marginTop: 8 }}>
         {item.popularity.githubStars != null ? <span>{formatCount(item.popularity.githubStars)} GitHub stars</span> : null}
         {item.popularity.xViews ? <span>{formatCount(item.popularity.xViews)} weighted X views</span> : null}
         {item.firstSeen ? <span>First seen {item.firstSeen}</span> : null}

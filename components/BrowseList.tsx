@@ -32,8 +32,8 @@ function BrowseInner({
   const sorted = sortItems(filtered, sort);
   const options = [
     ["trending", "Trending"],
-    ["loved", "Most loved"],
-    ["newest", "Newest"],
+    ["loved", "Most starred"],
+    ["newest", "Recently updated"],
     ["latest", "Latest"],
   ] as const;
   return (
@@ -65,7 +65,7 @@ function BrowseInner({
           </Link>
         ))}
       </div>
-      <p className="muted">{sorted.length} shown</p>
+      <p className="muted">{sorted.length} entries</p>
       <div className="grid cards">
         {sorted.map((item) => (
           <ItemCard key={item.slug} item={item} />
@@ -85,7 +85,7 @@ export function BrowseList({
   defaultSort?: string;
 }) {
   return (
-    <Suspense fallback={<p className="muted">Loading…</p>}>
+    <Suspense fallback={<p className="muted">Loading the list.</p>}>
       <BrowseInner items={items} basePath={basePath} defaultSort={defaultSort} />
     </Suspense>
   );

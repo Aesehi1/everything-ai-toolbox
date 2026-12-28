@@ -28,11 +28,11 @@ export function SearchBox({ initial = "", large = false }: { initial?: string; l
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="What do you want to get done?"
-          aria-label="Search by goal"
+          placeholder="Describe the job, such as review a pull request"
+          aria-label="Search by job"
           autoFocus={large}
         />
-        <button type="submit">Find tools</button>
+        <button type="submit">Search</button>
       </form>
       {large ? (
         <div className="examples">

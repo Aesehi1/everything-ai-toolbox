@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Newsreader, Source_Sans_3 } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import "./globals.css";
 
-const outfit = Outfit({
+const sans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-sans",
 });
 
-const fraunces = Fraunces({
+const serif = Newsreader({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Everything AI — The Internet's AI Toolbox",
+    default: "Everything AI, a directory of AI tools",
     template: "%s · Everything AI",
   },
   description:
-    "Search AI tools by the job you want done. Skills, prompts, MCP servers, agents, workflows, design, games, local models, and anti-slop resources in one catalog.",
+    "A directory of AI skills, prompts, MCP servers, agents, and workflows. Search by the job you need done and open the original source.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <head>
         <meta property="og:title" content="Everything AI" />
         <meta property="og:image" content="/og.jpg" />

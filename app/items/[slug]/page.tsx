@@ -33,7 +33,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <h1 className="page-title">{item.name}</h1>
         <div className="meta" style={{ margin: "12px 0 8px" }}>
           {categories.map((category) => (
-            <Link key={category.slug} href={`/categories/${category.slug}`} className="tag" style={{ borderColor: category.color, color: category.color }}>
+            <Link key={category.slug} href={`/categories/${category.slug}`} className="tag">
               {category.name}
             </Link>
           ))}
@@ -63,7 +63,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         {item.popularity.xPostUrl ? (
           <p>
             <a href={item.popularity.xPostUrl} target="_blank" rel="noreferrer">
-              Best X post
+              Highest-view X post
             </a>
           </p>
         ) : null}
@@ -78,7 +78,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <p className="muted">Catalog date: {item.popularity.gatheredAt || catalog.generatedAt}</p>
         {item.verified_at ? <p className="muted">Verified: {item.verified_at}</p> : null}
         {item.firstSeen ? <p className="muted">First seen on X: {item.firstSeen}</p> : null}
-        {item.stale ? <p className="muted">Ranked lower: no update in 6+ months and no recent X posts.</p> : null}
+        {item.stale ? <p className="muted">Ranked lower because the source has not been updated in six months and there are no recent X posts.</p> : null}
         {posts.length > 0 ? (
           <>
             <h2>X posts</h2>

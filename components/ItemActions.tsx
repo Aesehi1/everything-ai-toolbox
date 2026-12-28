@@ -68,7 +68,7 @@ export function SavedList({ items }: { items: { slug: string; name: string; summ
   }, []);
   const saved = items.filter((item) => slugs.includes(item.slug));
   if (!saved.length) {
-    return <p className="muted">Nothing saved yet. Open an item and tap Save. Favorites stay in this browser.</p>;
+    return <p className="muted">No saved entries yet. Open an entry and choose Save. Saved entries stay in this browser.</p>;
   }
   return (
     <div className="grid cards">

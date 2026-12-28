@@ -83,12 +83,12 @@ function freshness(item: CatalogItem): string {
 }
 
 export function formatCount(value?: number | null): string {
-  if (value == null) return "—";
+  if (value == null) return "none";
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
   if (value >= 1_000) return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
   return String(value);
 }
 
 export function originLabel(item: CatalogItem): string {
-  return item.origin === "curated" ? "Curated" : "Trending on X";
+  return item.origin === "curated" ? "Added from the source" : "Seen on X";
 }
