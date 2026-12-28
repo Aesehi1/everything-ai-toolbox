@@ -1,0 +1,395 @@
+{
+  "verifiedAt": "2026-12-28",
+  "itemsChecked": 1096,
+  "itemsFixed": 382,
+  "fixReasons": {
+    "stars refreshed": 290,
+    "canonical GitHub URL": 226,
+    "moved repository replaced with canonical URL": 1,
+    "description rewritten from the project README": 1,
+    "broken or scraped description rewritten from the README": 17,
+    "deleted GitHub repo replaced with the live DesignHub app": 1,
+    "archived OpenFang repo replaced with official docs": 1,
+    "archived repo replaced with canonical microsoft/mcp path": 1,
+    "archived AutoGen replaced with Microsoft Agent Framework": 1,
+    "archived agent-rules replaced with agent-scripts": 1,
+    "archived spring-ai-typesafe replaced with decision extensions": 1,
+    "archived Browserbase repo replaced with current hosted MCP docs": 1,
+    "archived Docker MCP gateway repo replaced with current Docker docs": 1,
+    "archived AgentGPT repo replaced with the live app": 1,
+    "Anthropic install command updated to the official plugin marketplace": 19,
+    "description rewritten from the skill or folder source": 4,
+    "description updated because openai/skills is deprecated": 1,
+    "clone command replaced with the skill folder URL": 6
+  },
+  "removed": [
+    {
+      "name": "Flowise",
+      "reason": "archived with no official successor",
+      "url": "https://github.com/FlowiseAI/Flowise"
+    },
+    {
+      "name": "agent-scripts",
+      "reason": "duplicate source URL",
+      "url": "https://github.com/steipete/agent-scripts"
+    }
+  ],
+  "added": [
+    {
+      "name": "Gemini API skills",
+      "category": "codex-skills",
+      "url": "https://github.com/google-gemini/gemini-skills"
+    },
+    {
+      "name": "Cursor plugins",
+      "category": "codex-skills",
+      "url": "https://github.com/cursor/plugins"
+    },
+    {
+      "name": "DSH Go",
+      "category": "ai-agents",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    {
+      "name": "Freefall",
+      "category": "browser-agents",
+      "url": "https://github.com/walidboulanouar/freefall"
+    },
+    {
+      "name": "LangBot",
+      "category": "ai-agents",
+      "url": "https://github.com/langbot-app/LangBot"
+    },
+    {
+      "name": "Basalt",
+      "category": "local-private-ai",
+      "url": "https://github.com/jesdga95/basalt"
+    },
+    {
+      "name": "oMLX",
+      "category": "local-private-ai",
+      "url": "https://github.com/jundot/omlx"
+    },
+    {
+      "name": "Awesome DESIGN.md",
+      "category": "design",
+      "url": "https://github.com/VoltAgent/awesome-design-md"
+    },
+    {
+      "name": "OpenUI",
+      "category": "design",
+      "url": "https://github.com/thesysdev/openui"
+    },
+    {
+      "name": "Sculta",
+      "category": "open-source-ai-tools",
+      "url": "https://github.com/wrong-nebula/sculta"
+    },
+    {
+      "name": "MCPShield",
+      "category": "security-evals",
+      "url": "https://github.com/tomasztarlowski/mcpshield"
+    },
+    {
+      "name": "US Government Public Data MCP",
+      "category": "mcp-servers",
+      "url": "https://github.com/arvindrk/us-gov-public-data"
+    },
+    {
+      "name": "Detect duplicate AP invoices and vendor fraud with OpenAI, Gmail and Slack",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/26376-detect-duplicate-ap-invoices-and-vendor-fraud-with-openai-gmail-and-slack/"
+    },
+    {
+      "name": "Triage Stripe refunds and churn risk with OpenAI, Data Tables, Gmail and Slack",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/26375-triage-stripe-refunds-and-churn-risk-with-openai-data-tables-gmail-and-slack/"
+    },
+    {
+      "name": "Guard MCP tool calls with OpenAI, data tables and Slack",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/26254-guard-mcp-tool-calls-with-openai-data-tables-and-slack/"
+    },
+    {
+      "name": "Audit SaaS renewals and shadow spend with OpenAI, Gmail, Slack and Data Tables",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/26253-audit-saas-renewals-and-shadow-spend-with-openai-gmail-slack-and-data-tables/"
+    },
+    {
+      "name": "Govern AI agent spend and PII policy with OpenAI, Slack and Gmail",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/25981-govern-ai-agent-spend-and-pii-policy-with-openai-slack-and-gmail/"
+    },
+    {
+      "name": "Answer documentation questions in Telegram with OpenAI, Pinecone and Sheets",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/25857-answer-documentation-questions-in-telegram-with-openai-pinecone-and-sheets/"
+    },
+    {
+      "name": "Triage security findings with OpenAI, Notion, Slack and GitHub",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/25822-triage-security-findings-with-openai-notion-slack-and-github/"
+    },
+    {
+      "name": "Triage GitHub pull requests with an n8n agent and GitHub comments",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/25391-triage-github-pull-requests-with-an-n8n-agent-and-github-comments/"
+    },
+    {
+      "name": "Stack Overflow for Agents",
+      "category": "codex-skills",
+      "url": "https://github.com/openai/plugins/tree/main/plugins/sofa"
+    },
+    {
+      "name": "anarlog",
+      "category": "local-private-ai",
+      "url": "https://github.com/fastrepl/anarlog"
+    },
+    {
+      "name": "Open Code Review",
+      "category": "open-source-ai-tools",
+      "url": "https://github.com/alibaba/open-code-review"
+    },
+    {
+      "name": "Magnitude",
+      "category": "local-private-ai",
+      "url": "https://github.com/magnitudedev/magnitude"
+    },
+    {
+      "name": "Horizon",
+      "category": "research-data",
+      "url": "https://github.com/Thysrael/Horizon"
+    },
+    {
+      "name": "Agentic Awesome Skills",
+      "category": "claude-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    {
+      "name": "GNM",
+      "category": "research-data",
+      "url": "https://github.com/google/GNM"
+    },
+    {
+      "name": "3FS",
+      "category": "open-source-ai-tools",
+      "url": "https://github.com/deepseek-ai/3FS"
+    },
+    {
+      "name": "Govern and verify AI agent responses with Azure OpenAI, Gmail and data tables",
+      "category": "n8n-workflows",
+      "url": "https://n8n.io/workflows/25878-govern-and-verify-ai-agent-responses-with-azure-openai-gmail-and-data-tables/"
+    }
+  ],
+  "stale": 56,
+  "finalItems": 1123,
+  "counts": {
+    "ai-agents": 244,
+    "ai-cheat-sheets": 62,
+    "automation-templates": 115,
+    "browser-agents": 33,
+    "chatgpt-prompts": 62,
+    "claude-skills": 183,
+    "codex-skills": 90,
+    "design": 69,
+    "gaming": 31,
+    "image-video-voice": 103,
+    "local-private-ai": 37,
+    "marketing-growth": 34,
+    "mcp-servers": 150,
+    "memory-rag": 76,
+    "n8n-workflows": 58,
+    "open-source-ai-tools": 194,
+    "removing-ai-slop": 42,
+    "research-data": 80,
+    "security-evals": 42,
+    "vibe-coding": 114
+  },
+  "followUp": {
+    "descriptionsFixed": [
+      "99-chatgpt-prompt-codes",
+      "agentdojo",
+      "agentlaboratory",
+      "ai-3d-character-pipeline",
+      "autopilot",
+      "billion-context",
+      "blender",
+      "claude-api",
+      "claude-code-best-practice",
+      "claude-code-system-prompts",
+      "claude-context",
+      "cli-agent-orchestrator",
+      "cli-anything",
+      "deep-research",
+      "fish-speech",
+      "floating-ui",
+      "gemini-api-cli",
+      "genai-agents",
+      "gltf-transform",
+      "guardrails",
+      "hands-on-large-language-models",
+      "helm",
+      "higgsfield-ai-cli",
+      "magicui",
+      "mcp-use",
+      "mcp-youtube-transcript",
+      "model-viewer",
+      "modelcontextprotocol",
+      "motion-canvas",
+      "n8n-25391",
+      "n8n-25822",
+      "n8n-25981",
+      "n8n-26376",
+      "n8n-skills",
+      "opc-skills",
+      "opencompass",
+      "osworld",
+      "plinkfx",
+      "repomix",
+      "retrieval-based-voice-conversion-webui",
+      "serena",
+      "sonner",
+      "stickman-video-director",
+      "storybook",
+      "superpowers-brainstorming",
+      "superpowers-requesting-code-review",
+      "superpowers-systematic-debugging",
+      "superpowers-test-driven-development",
+      "superpowers-writing-plans",
+      "wan2gp",
+      "zep"
+    ],
+    "added": [
+      {
+        "name": "Stack Overflow for Agents",
+        "category": "codex-skills",
+        "url": "https://github.com/openai/plugins/tree/main/plugins/sofa"
+      },
+      {
+        "name": "anarlog",
+        "category": "local-private-ai",
+        "url": "https://github.com/fastrepl/anarlog"
+      },
+      {
+        "name": "Open Code Review",
+        "category": "open-source-ai-tools",
+        "url": "https://github.com/alibaba/open-code-review"
+      },
+      {
+        "name": "Magnitude",
+        "category": "local-private-ai",
+        "url": "https://github.com/magnitudedev/magnitude"
+      },
+      {
+        "name": "Horizon",
+        "category": "research-data",
+        "url": "https://github.com/Thysrael/Horizon"
+      },
+      {
+        "name": "Agentic Awesome Skills",
+        "category": "claude-skills",
+        "url": "https://github.com/sickn33/agentic-awesome-skills"
+      },
+      {
+        "name": "GNM",
+        "category": "research-data",
+        "url": "https://github.com/google/GNM"
+      },
+      {
+        "name": "3FS",
+        "category": "open-source-ai-tools",
+        "url": "https://github.com/deepseek-ai/3FS"
+      },
+      {
+        "name": "Govern and verify AI agent responses with Azure OpenAI, Gmail and data tables",
+        "category": "n8n-workflows",
+        "url": "https://n8n.io/workflows/25878-govern-and-verify-ai-agent-responses-with-azure-openai-gmail-and-data-tables/"
+      }
+    ],
+    "finalItems": 1123,
+    "counts": {
+      "ai-agents": 244,
+      "ai-cheat-sheets": 62,
+      "automation-templates": 115,
+      "browser-agents": 33,
+      "chatgpt-prompts": 62,
+      "claude-skills": 183,
+      "codex-skills": 90,
+      "design": 69,
+      "gaming": 31,
+      "image-video-voice": 103,
+      "local-private-ai": 37,
+      "marketing-growth": 34,
+      "mcp-servers": 150,
+      "memory-rag": 76,
+      "n8n-workflows": 58,
+      "open-source-ai-tools": 194,
+      "removing-ai-slop": 42,
+      "research-data": 80,
+      "security-evals": 42,
+      "vibe-coding": 114
+    },
+    "top10": [
+      {
+        "name": "DeepSeek-V4.1-Flash",
+        "trendScore": 62.513,
+        "slug": "deepseek-v4-1-flash"
+      },
+      {
+        "name": "Harness engineering article",
+        "trendScore": 57.853,
+        "slug": "harness-engineering-article"
+      },
+      {
+        "name": "Meta code-proof skill (ProofCert, Flight, Breeze)",
+        "trendScore": 50.3,
+        "slug": "meta-code-proof-skill-proofcert-flight-breeze"
+      },
+      {
+        "name": "AI Engineer Roadmap",
+        "trendScore": 49.831,
+        "slug": "ai-engineer-roadmap"
+      },
+      {
+        "name": "claude-code-action",
+        "trendScore": 48.965,
+        "slug": "claude-code-action"
+      },
+      {
+        "name": "Frontend Design",
+        "trendScore": 47.793,
+        "slug": "frontend-design"
+      },
+      {
+        "name": "AgentCraft",
+        "trendScore": 47.004,
+        "slug": "agentcraft"
+      },
+      {
+        "name": "rag-anything",
+        "trendScore": 46.43,
+        "slug": "rag-anything"
+      },
+      {
+        "name": "Dify",
+        "trendScore": 44.857,
+        "slug": "dify"
+      },
+      {
+        "name": "GPT-6.3 Astra trending prompts article",
+        "trendScore": 44.834,
+        "slug": "gpt-6-3-astra-trending-prompts-article"
+      }
+    ],
+    "skipped": [
+      "BitterSecurity/Decepticon and openhackai/OpenHack: autonomous offensive security agents",
+      "hacksider/Deep-Live-Cam: real-time face swap and deepfake tool",
+      "kalil0321/reverse-api-engineer: website reverse-engineering tool",
+      "n8n 26448: paid template",
+      "n8n Glasna and SideQuestPays templates: affiliate or paid-funnel listings",
+      "Official MCP registry: thousands of new servers in the window, mostly small commercial listings; no additional official primary-source server was added beyond the earlier US Government Public Data MCP",
+      "awesome-mcp community additions in the window were mostly small personal servers; MCPShield and US Government Public Data were already added",
+      "No new Anthropic skill folders landed in the last three weeks; the claude-api skill was updated on December 22, 2026"
+    ]
+  }
+}

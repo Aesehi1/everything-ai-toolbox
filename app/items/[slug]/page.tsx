@@ -76,6 +76,8 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         {item.popularity.xLikes ? <p className="muted">Weighted X likes: {formatCount(item.popularity.xLikes)}</p> : null}
         <p className="muted">X snapshot: {item.popularity.xGatheredAt || catalog.xDataGatheredAt}</p>
         <p className="muted">Catalog date: {item.popularity.gatheredAt || catalog.generatedAt}</p>
+        {item.verified_at ? <p className="muted">Verified: {item.verified_at}</p> : null}
+        {item.stale ? <p className="muted">Ranked lower: no update in 6+ months and no recent X posts.</p> : null}
         {posts.length > 0 ? (
           <>
             <h2>X posts</h2>

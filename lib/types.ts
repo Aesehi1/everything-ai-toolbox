@@ -213,6 +213,7 @@ export type Popularity = {
   pushedAt?: string;
   trendScore?: number;
   latestPostAt?: string | null;
+  verified_at?: string;
 };
 
 export type CatalogItem = {
@@ -238,6 +239,8 @@ export type CatalogItem = {
   updated: string;
   sourcePosts?: SourcePost[];
   contributor?: string;
+  verified_at?: string;
+  stale?: boolean;
 };
 
 export type Catalog = {
