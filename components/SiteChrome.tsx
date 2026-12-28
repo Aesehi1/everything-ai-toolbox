@@ -12,11 +12,13 @@ export function SiteHeader() {
           </span>
         </Link>
         <nav className="nav" aria-label="Primary">
+          <Link href="/latest">Latest</Link>
           <Link href="/search">Search</Link>
           <Link href="/saved">Saved</Link>
           <Link href="/about">About</Link>
         </nav>
         <nav className="nav-mobile" aria-label="Mobile">
+          <Link href="/latest">Latest</Link>
           <Link href="/search">Search</Link>
           <Link href="/saved">Saved</Link>
           <Link href="/about">About</Link>

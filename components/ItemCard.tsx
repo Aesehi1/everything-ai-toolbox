@@ -15,6 +15,7 @@ export function ItemCard({ item, why }: { item: CatalogItem; why?: string }) {
           </span>
         ))}
         <span className="tag">{item.resourceType}</span>
+        {item.isNew ? <span className="tag new-badge">New</span> : null}
         <span>{originLabel(item)}</span>
       </div>
       <h3>
@@ -25,6 +26,7 @@ export function ItemCard({ item, why }: { item: CatalogItem; why?: string }) {
       <div className="meta" style={{ marginTop: 12 }}>
         {item.popularity.githubStars != null ? <span>{formatCount(item.popularity.githubStars)} GitHub stars</span> : null}
         {item.popularity.xViews ? <span>{formatCount(item.popularity.xViews)} weighted X views</span> : null}
+        {item.firstSeen ? <span>First seen {item.firstSeen}</span> : null}
       </div>
     </article>
   );

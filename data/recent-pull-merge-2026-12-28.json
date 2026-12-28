@@ -1,0 +1,496 @@
+{
+  "pullItems": 993,
+  "pullMarkedNew": 594,
+  "pullMarkedUpdated": 399,
+  "merged": 428,
+  "added": 511,
+  "addedPullRows": 512,
+  "dropped": 53,
+  "catalogBefore": 1123,
+  "catalogRemoved": [
+    "facefusion"
+  ],
+  "finalItems": 1633,
+  "counts": {
+    "ai-agents": 356,
+    "ai-cheat-sheets": 73,
+    "automation-templates": 145,
+    "browser-agents": 80,
+    "chatgpt-prompts": 81,
+    "claude-skills": 293,
+    "codex-skills": 142,
+    "design": 174,
+    "gaming": 165,
+    "image-video-voice": 244,
+    "local-private-ai": 52,
+    "marketing-growth": 97,
+    "mcp-servers": 200,
+    "memory-rag": 125,
+    "n8n-workflows": 71,
+    "open-source-ai-tools": 224,
+    "removing-ai-slop": 60,
+    "research-data": 141,
+    "security-evals": 78,
+    "vibe-coding": 246
+  },
+  "newBadge": 509,
+  "newThisWeek": 338,
+  "dropReasons": {
+    "truncated or missing GitHub link": 36,
+    "offensive pentest or exploit tooling": 4,
+    "archived repository": 11,
+    "affiliate listing": 1,
+    "archived with no official successor": 1
+  },
+  "droppedItems": [
+    {
+      "name": "unrealengine",
+      "url": "https://github.com/epicgames/unrealengine",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "codex-p",
+      "url": "https://github.com/openai/codex-p",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "codex-s",
+      "url": "https://github.com/openai/codex-s",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "mcp-ext",
+      "url": "https://github.com/openai/mcp-ext",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "decepticon",
+      "url": "https://github.com/bittersecurity/decepticon",
+      "reason": "offensive pentest or exploit tooling",
+      "status": "new"
+    },
+    {
+      "name": "plumb",
+      "url": "https://github.com/exploit-garbage/plumb",
+      "reason": "offensive pentest or exploit tooling",
+      "status": "new"
+    },
+    {
+      "name": "artex-ultra",
+      "url": "https://github.com/markmini1234/artex-ultra",
+      "reason": "offensive pentest or exploit tooling",
+      "status": "new"
+    },
+    {
+      "name": "placestopostyourstartup",
+      "url": "https://github.com/mmcaff/placestopostyourstartup",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "openshorts",
+      "url": "https://github.com/nutonby/openshorts",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "ai-m",
+      "url": "https://github.com/xiaomingx/ai-m",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "ai-g",
+      "url": "https://github.com/usagi-org/ai-g",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "telegram",
+      "url": "https://github.com/azec4/telegram",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "llm.asm",
+      "url": "https://github.com/llm-asm/llm.asm",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "agent-starter-pack",
+      "url": "https://github.com/googlecloudplatform/agent-starter-pack",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "play",
+      "url": "https://github.com/microsoft/play",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "daytona",
+      "url": "https://github.com/daytonaio/daytona",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "trel",
+      "url": "https://github.com/microsoft/trel",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "blend",
+      "url": "https://github.com/arjun988/blend",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "pixel",
+      "url": "https://github.com/patch-gg/pixel",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "affiliate-skills",
+      "url": "https://github.com/affitor/affiliate-skills",
+      "reason": "affiliate listing",
+      "status": "new"
+    },
+    {
+      "name": "open_deep_research",
+      "url": "https://github.com/langchain-ai/open_deep_research",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "Flowise",
+      "url": "https://x.com/RoundtableSpace/status/2110834346454142986",
+      "reason": "archived with no official successor",
+      "status": "updated"
+    },
+    {
+      "name": "agentapi",
+      "url": "https://github.com/coder/agentapi",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "courses",
+      "url": "https://github.com/anthropics/courses",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "herd",
+      "url": "https://github.com/edspencer/herd",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "heritrix",
+      "url": "https://github.com/internetarchive/heritrix",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "genmediacreativestudio",
+      "url": "https://github.com/googlecloudplatform/genmediacreativestudio",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "awesome-nano-banana",
+      "url": "https://github.com/picotrex/awesome-nano-banana",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "awesome-nano-banana-3-usecases",
+      "url": "https://github.com/evolinkai/awesome-nano-banana-3-usecases",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "goutte",
+      "url": "https://github.com/friendsofphp/goutte",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "llm-guard",
+      "url": "https://github.com/protectai/llm-guard",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "web-ap",
+      "url": "https://github.com/oxylabs/web-ap",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "fire",
+      "url": "https://github.com/firecrawl/fire",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "brave-se",
+      "url": "https://github.com/brave/brave-se",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "container-use",
+      "url": "https://github.com/dagger/container-use",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "claude-code-viewer",
+      "url": "https://github.com/d-kimuson/claude-code-viewer",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "claude-code-webui",
+      "url": "https://github.com/sugyan/claude-code-webui",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "developer-kit",
+      "url": "https://github.com/giuseppe-trisc/developer-kit",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "code-security",
+      "url": "https://github.com/en/code-security",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "reason": "offensive pentest or exploit tooling",
+      "status": "new"
+    },
+    {
+      "name": "repo",
+      "url": "https://github.com/yamadashy/repo",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "aweso",
+      "url": "https://github.com/punkpeye/aweso",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "copilot",
+      "url": "https://github.com/en/copilot",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "beautifulsoup4",
+      "url": "https://github.com/wention/beautifulsoup4",
+      "reason": "archived repository",
+      "status": "new"
+    },
+    {
+      "name": "conte",
+      "url": "https://github.com/coleam00/conte",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "prps-ag",
+      "url": "https://github.com/wirasm/prps-ag",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "contain",
+      "url": "https://github.com/dagger/contain",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "code-c",
+      "url": "https://github.com/ryanmac/code-c",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "mcp-ch",
+      "url": "https://github.com/hangwin/mcp-ch",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "claude",
+      "url": "https://github.com/owloops/claude",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "harness",
+      "url": "https://github.com/google-deepmind/harness",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    },
+    {
+      "name": "442a6bf555914893e9891c11519de94f",
+      "url": "https://github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "reason": "truncated or missing GitHub link",
+      "status": "new"
+    }
+  ],
+  "topTrending": [
+    {
+      "name": "DeepSeek-V4.1-Flash",
+      "slug": "deepseek-v4-1-flash",
+      "trendScore": 62.513,
+      "xViews": 6550710
+    },
+    {
+      "name": "Harness engineering article",
+      "slug": "harness-engineering-article",
+      "trendScore": 57.853,
+      "xViews": 3959936
+    },
+    {
+      "name": "cinetic",
+      "slug": "cinetic",
+      "trendScore": 55.563,
+      "xViews": 741714
+    },
+    {
+      "name": "Motion design skill for AI UI animations (heyyashd)",
+      "slug": "motion-design-skill-for-ai-ui-animations-heyyashd",
+      "trendScore": 52.955,
+      "xViews": 655869
+    },
+    {
+      "name": "Meta code-proof skill (ProofCert, Flight, Breeze)",
+      "slug": "meta-code-proof-skill-proofcert-flight-breeze",
+      "trendScore": 50.3,
+      "xViews": 410823
+    },
+    {
+      "name": "AI Engineer Roadmap",
+      "slug": "ai-engineer-roadmap",
+      "trendScore": 49.861,
+      "xViews": 481571
+    },
+    {
+      "name": "omega",
+      "slug": "omega",
+      "trendScore": 49.575,
+      "xViews": 256505
+    },
+    {
+      "name": "claude-code-action",
+      "slug": "claude-code-action",
+      "trendScore": 49.088,
+      "xViews": 181613
+    },
+    {
+      "name": "Frontend Design",
+      "slug": "frontend-design",
+      "trendScore": 47.793,
+      "xViews": 161331
+    },
+    {
+      "name": "AgentCraft",
+      "slug": "agentcraft",
+      "trendScore": 47.004,
+      "xViews": 1062571
+    }
+  ],
+  "topNewest": [
+    {
+      "name": "apple-design-skill",
+      "slug": "apple-design-skill",
+      "firstSeen": "2026-12-28",
+      "xViews": 565
+    },
+    {
+      "name": "nanobot",
+      "slug": "nanobot",
+      "firstSeen": "2026-12-28",
+      "xViews": 418
+    },
+    {
+      "name": "nuwa-skill",
+      "slug": "nuwa-skill",
+      "firstSeen": "2026-12-28",
+      "xViews": 329
+    },
+    {
+      "name": "muse-skills",
+      "slug": "muse-skills",
+      "firstSeen": "2026-12-28",
+      "xViews": 244
+    },
+    {
+      "name": "muse-grok-x-search",
+      "slug": "muse-grok-x-search",
+      "firstSeen": "2026-12-28",
+      "xViews": 244
+    },
+    {
+      "name": "solana-agent-kit",
+      "slug": "solana-agent-kit",
+      "firstSeen": "2026-12-28",
+      "xViews": 239
+    },
+    {
+      "name": "pumpfun-bonkfun-bot",
+      "slug": "pumpfun-bonkfun-bot",
+      "firstSeen": "2026-12-28",
+      "xViews": 239
+    },
+    {
+      "name": "meridian",
+      "slug": "meridian",
+      "firstSeen": "2026-12-28",
+      "xViews": 239
+    },
+    {
+      "name": "claude-trading-skills",
+      "slug": "claude-trading-skills",
+      "firstSeen": "2026-12-28",
+      "xViews": 239
+    },
+    {
+      "name": "dlmm-sdk",
+      "slug": "dlmm-sdk",
+      "firstSeen": "2026-12-28",
+      "xViews": 239
+    }
+  ],
+  "notes": [
+    "first_seen is the earliest known X post date, not a launch date.",
+    "Roundup post views and likes are split across the catalog items that name the post.",
+    "New badge: firstSeen on or after 2026-12-14. New this week: firstSeen on or after 2026-12-21.",
+    "facefusion was already in the catalog and was removed as a face-swap tool.",
+    "512 pull rows resolved to new catalog items. nvidia/nemo-guardrails and nvidia-nemo/guardrails are the same repository, so they became one item."
+  ]
+}

@@ -241,6 +241,8 @@ export type CatalogItem = {
   contributor?: string;
   verified_at?: string;
   stale?: boolean;
+  firstSeen?: string | null;
+  isNew?: boolean;
 };
 
 export type Catalog = {

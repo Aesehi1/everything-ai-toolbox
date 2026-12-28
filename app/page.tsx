@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ItemCard } from "@/components/ItemCard";
 import { SearchBox } from "@/components/SearchBox";
-import { catalog, formatCount, trendingItems } from "@/lib/catalog";
+import { catalog, formatCount, newThisWeek, trendingItems } from "@/lib/catalog";
 import { CATEGORIES, GOALS } from "@/lib/types";
 import type { CatalogItem } from "@/lib/types";
 
@@ -44,11 +44,28 @@ export default function HomePage() {
         <div className="trend-row">
           {trending.map((item, index) => (
             <Link key={item.slug} href={`/items/${item.slug}`} className="trend">
-              <div className="meta">#{index + 1} · {item.origin === "curated" ? "Curated" : "Trending on X"}</div>
+              <div className="meta">#{index + 1} · {item.origin === "curated" ? "Curated" : "Trending on X"}{item.isNew ? " · New" : ""}</div>
               <h3>{item.name}</h3>
               <strong>{formatCount(item.popularity.xViews)} weighted views</strong>
               <p className="muted">{item.summary}</p>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <h2>New this week</h2>
+            <p className="muted">
+              Items whose earliest known X post is from December 21, 2026 or later. First seen is that post date, not a launch date. Many of these are established tools that were missing from the catalog.
+            </p>
+          </div>
+          <Link href="/latest" className="muted">Latest</Link>
+        </div>
+        <div className="grid cards">
+          {newThisWeek(8).map((item) => (
+            <ItemCard key={item.slug} item={item} />
           ))}
         </div>
       </section>

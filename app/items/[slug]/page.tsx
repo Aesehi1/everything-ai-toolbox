@@ -29,7 +29,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   return (
     <div className="shell detail">
       <article className="panel">
-        <p className="kicker">{item.resourceType} · {originLabel(item)}</p>
+        <p className="kicker">{item.resourceType} · {originLabel(item)}{item.isNew ? " · New" : ""}</p>
         <h1 className="page-title">{item.name}</h1>
         <div className="meta" style={{ margin: "12px 0 8px" }}>
           {categories.map((category) => (
@@ -77,6 +77,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <p className="muted">X snapshot: {item.popularity.xGatheredAt || catalog.xDataGatheredAt}</p>
         <p className="muted">Catalog date: {item.popularity.gatheredAt || catalog.generatedAt}</p>
         {item.verified_at ? <p className="muted">Verified: {item.verified_at}</p> : null}
+        {item.firstSeen ? <p className="muted">First seen on X: {item.firstSeen}</p> : null}
         {item.stale ? <p className="muted">Ranked lower: no update in 6+ months and no recent X posts.</p> : null}
         {posts.length > 0 ? (
           <>

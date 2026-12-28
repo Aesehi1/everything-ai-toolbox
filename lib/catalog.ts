@@ -65,7 +65,17 @@ export function sortItems(items: CatalogItem[], sort: string): CatalogItem[] {
   if (sort === "newest") {
     return copy.sort((a, b) => freshness(b).localeCompare(freshness(a)) || a.name.localeCompare(b.name));
   }
+  if (sort === "latest") {
+    return copy.sort((a, b) => (b.firstSeen || "").localeCompare(a.firstSeen || "") || trendScore(b) - trendScore(a) || a.name.localeCompare(b.name));
+  }
   return copy.sort((a, b) => trendScore(b) - trendScore(a) || a.name.localeCompare(b.name));
+}
+
+export function newThisWeek(limit = 8): CatalogItem[] {
+  return sortItems(
+    catalog.items.filter((item) => (item.firstSeen || "") >= "2026-12-21"),
+    "latest",
+  ).slice(0, limit);
 }
 
 function freshness(item: CatalogItem): string {
