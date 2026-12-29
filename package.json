@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "catalog:build": "python3 scripts/build_catalog.py",
-    "catalog:refresh": "python3 scripts/refresh_catalog.py"
+    "catalog:refresh": "python3 scripts/refresh_catalog.py",
+    "library:build": "python3 scripts/build_library.py"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -61,18 +61,30 @@ export function ItemActions({ slug, copyText, title }: { slug: string; copyText:
   );
 }
 
-export function SavedList({ items }: { items: { slug: string; name: string; summary: string }[] }) {
-  const [slugs, setSlugs] = useState<string[]>([]);
+export function SavedList() {
+  const [items, setItems] = useState<{ slug: string; name: string; summary: string; tier?: string }[]>([]);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    setSlugs(readSaved());
+    const slugs = readSaved();
+    if (!slugs.length) {
+      setReady(true);
+      return;
+    }
+    fetch(`/api/saved?slugs=${encodeURIComponent(slugs.join(","))}`)
+      .then((response) => response.json())
+      .then((payload: { items?: { slug: string; name: string; summary: string; tier?: string }[] }) => {
+        setItems(payload.items ?? []);
+        setReady(true);
+      })
+      .catch(() => setReady(true));
   }, []);
-  const saved = items.filter((item) => slugs.includes(item.slug));
-  if (!saved.length) {
+  if (!ready) return <p className="muted">Loading saved entries.</p>;
+  if (!items.length) {
     return <p className="muted">No saved entries yet. Open an entry and choose Save. Saved entries stay in this browser.</p>;
   }
   return (
     <div className="grid cards">
-      {saved.map((item) => (
+      {items.map((item) => (
         <article className="card" key={item.slug}>
           <h3>
             <a href={`/items/${item.slug}`}>{item.name}</a>

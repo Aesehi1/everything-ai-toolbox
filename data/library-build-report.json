@@ -1,0 +1,846 @@
+{
+  "generatedAt": "2026-12-29T06:02:48Z",
+  "catalog": 1633,
+  "inputs": {
+    "githubPass": 3982,
+    "n8n": 2479,
+    "hfSpaces": 1170,
+    "hfModels": 394,
+    "prompts": 668
+  },
+  "library": 8579,
+  "total": 10212,
+  "libraryBySource": {
+    "n8n": 2479,
+    "github": 3917,
+    "huggingface": 1515,
+    "prompts.chat": 668
+  },
+  "libraryBySection": {
+    "n8n-workflows": 2479,
+    "ai-agents": 830,
+    "claude-skills": 449,
+    "research-data": 109,
+    "models": 698,
+    "mcp-servers": 1343,
+    "memory-rag": 172,
+    "vibe-coding": 281,
+    "open-source-ai-tools": 734,
+    "chatgpt-prompts": 231,
+    "automation-templates": 49,
+    "design": 122,
+    "image-video-voice": 848,
+    "codex-skills": 173,
+    "removing-ai-slop": 18,
+    "gaming": 32,
+    "marketing-growth": 11
+  },
+  "combinedBySection": {
+    "open-source-ai-tools": 958,
+    "ai-cheat-sheets": 73,
+    "memory-rag": 297,
+    "ai-agents": 1186,
+    "removing-ai-slop": 78,
+    "design": 296,
+    "image-video-voice": 1092,
+    "claude-skills": 742,
+    "vibe-coding": 527,
+    "mcp-servers": 1543,
+    "automation-templates": 194,
+    "gaming": 197,
+    "codex-skills": 315,
+    "research-data": 250,
+    "chatgpt-prompts": 312,
+    "security-evals": 78,
+    "n8n-workflows": 2550,
+    "browser-agents": 80,
+    "marketing-growth": 108,
+    "local-private-ai": 52,
+    "models": 698
+  },
+  "dropCount": 114,
+  "dropCounts": {
+    "github: general Mac and PC cleaner": 1,
+    "github: front-end checklist, not a tool": 1,
+    "github: Android TV debloat tool with no AI signal": 1,
+    "github: general website-to-desktop wrapper with no AI function in the description": 1,
+    "github: non-ai document manager labeled as model tooling": 1,
+    "github: general commerce platform": 2,
+    "github: general music player": 2,
+    "github: general JavaScript build system": 1,
+    "github: SMS forwarder with no AI signal": 1,
+    "github: gym tracker labeled as MCP": 1,
+    "github: general ID generator; owner name is the only AI signal": 1,
+    "github: general Go microservices framework": 1,
+    "github: general versioned database": 1,
+    "github: general financial data library": 1,
+    "github: general wiki software": 1,
+    "github: general Excel library": 1,
+    "github: general Kubernetes platform labeled as agent skills": 1,
+    "github: general SSH and remote client": 1,
+    "github: general remote desktop software": 1,
+    "github: data-broker opt-out script labeled as MCP": 1,
+    "github: social media downloader labeled as MCP": 1,
+    "github: Kubernetes traffic monitor labeled as MCP": 1,
+    "github: general Nginx UI": 1,
+    "github: general developer cheat sheets": 1,
+    "github: general CSV toolkit labeled as model tooling": 1,
+    "github: CLI prompt library, not an AI prompt collection": 1,
+    "github: music downloader with no AI signal in the description": 1,
+    "github: TV home screen with no AI signal in the description": 1,
+    "github: general game engine with no AI signal": 1,
+    "github: general UI component library labeled as agent skills": 1,
+    "github: general integration framework labeled as MCP": 1,
+    "github: general notepad labeled as model tooling": 1,
+    "github: AirDrop clone labeled as MCP": 1,
+    "github: general browser toolbox": 1,
+    "github: Android emulator labeled as MCP": 1,
+    "github: personal Home Assistant config, not a tool": 1,
+    "github: email editor with no AI signal": 1,
+    "github: job scraper library labeled as MCP": 1,
+    "github: interview notes, not a tool": 1,
+    "github: general survey platform": 1,
+    "github: trading bot that places trades": 1,
+    "github: general coding canvas with no AI signal in the description": 1,
+    "github: general Tampermonkey scripts": 1,
+    "github: crypto wallet with no AI signal": 1,
+    "github: embedded robot kit with no AI signal": 1,
+    "github: general deploy CLI": 1,
+    "github: Binance API library with no AI signal": 1,
+    "github: GPU dashboard with no AI signal": 1,
+    "github: Prometheus GPU exporter with no AI signal": 1,
+    "github: keyboard app with no AI signal": 1,
+    "github: CI security runner, not an AI agent": 1,
+    "github: near-identical name": 1,
+    "github: course, not a tool": 1,
+    "github: system monitor with no AI signal": 1,
+    "github: general cloud testing tool": 1,
+    "github: description says the repository is archived": 1,
+    "github: README badge generator labeled as agent skills": 1,
+    "github: general Vonage API client": 1,
+    "github: Elite Dangerous companion app, not an AI tool": 2,
+    "github: LeetCode helper with no AI signal": 1,
+    "github: prediction-market trading bot": 1,
+    "github: Cloudflare WARP proxy with no AI signal": 1,
+    "huggingface: near-identical name": 49
+  },
+  "drops": [
+    {
+      "source": "github",
+      "id": "tw93/Mole",
+      "reason": "general Mac and PC cleaner"
+    },
+    {
+      "source": "github",
+      "id": "thedaviddias/Front-End-Checklist",
+      "reason": "front-end checklist, not a tool"
+    },
+    {
+      "source": "github",
+      "id": "Gathin23/cleanyourtv",
+      "reason": "Android TV debloat tool with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "tw93/Pake",
+      "reason": "general website-to-desktop wrapper with no AI function in the description"
+    },
+    {
+      "source": "github",
+      "id": "paperless-ngx/paperless-ngx",
+      "reason": "non-ai document manager labeled as model tooling"
+    },
+    {
+      "source": "github",
+      "id": "medusajs/medusa",
+      "reason": "general commerce platform"
+    },
+    {
+      "source": "github",
+      "id": "qier222/YesPlayMusic",
+      "reason": "general music player"
+    },
+    {
+      "source": "github",
+      "id": "vercel/turborepo",
+      "reason": "general JavaScript build system"
+    },
+    {
+      "source": "github",
+      "id": "pppscn/SmsForwarder",
+      "reason": "SMS forwarder with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "DuarteSantos8/openGym",
+      "reason": "gym tracker labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "ai/nanoid",
+      "reason": "general ID generator; owner name is the only AI signal"
+    },
+    {
+      "source": "github",
+      "id": "go-kratos/kratos",
+      "reason": "general Go microservices framework"
+    },
+    {
+      "source": "github",
+      "id": "dolthub/dolt",
+      "reason": "general versioned database"
+    },
+    {
+      "source": "github",
+      "id": "akfamily/akshare",
+      "reason": "general financial data library"
+    },
+    {
+      "source": "github",
+      "id": "docmost/docmost",
+      "reason": "general wiki software"
+    },
+    {
+      "source": "github",
+      "id": "qax-os/excelize",
+      "reason": "general Excel library"
+    },
+    {
+      "source": "github",
+      "id": "nukeop/nuclear",
+      "reason": "general music player"
+    },
+    {
+      "source": "github",
+      "id": "kubesphere/kubesphere",
+      "reason": "general Kubernetes platform labeled as agent skills"
+    },
+    {
+      "source": "github",
+      "id": "electerm/electerm",
+      "reason": "general SSH and remote client"
+    },
+    {
+      "source": "github",
+      "id": "spree/spree",
+      "reason": "general commerce platform"
+    },
+    {
+      "source": "github",
+      "id": "kunkundi/crossdesk",
+      "reason": "general remote desktop software"
+    },
+    {
+      "source": "github",
+      "id": "gary23w/f-ck_data_brokers",
+      "reason": "data-broker opt-out script labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "JoeanAmier/XHS-Downloader",
+      "reason": "social media downloader labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "kubeshark/kubeshark",
+      "reason": "Kubernetes traffic monitor labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "0xJacky/nginx-ui",
+      "reason": "general Nginx UI"
+    },
+    {
+      "source": "github",
+      "id": "Fechin/reference",
+      "reason": "general developer cheat sheets"
+    },
+    {
+      "source": "github",
+      "id": "johnkerl/miller",
+      "reason": "general CSV toolkit labeled as model tooling"
+    },
+    {
+      "source": "github",
+      "id": "bombshell-dev/clack",
+      "reason": "CLI prompt library, not an AI prompt collection"
+    },
+    {
+      "source": "github",
+      "id": "guohuiyuan/go-music-dl",
+      "reason": "music downloader with no AI signal in the description"
+    },
+    {
+      "source": "github",
+      "id": "simbasjungles/free-my-tv",
+      "reason": "TV home screen with no AI signal in the description"
+    },
+    {
+      "source": "github",
+      "id": "melonjs/melonJS",
+      "reason": "general game engine with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "htmlstreamofficial/preline",
+      "reason": "general UI component library labeled as agent skills"
+    },
+    {
+      "source": "github",
+      "id": "apache/camel",
+      "reason": "general integration framework labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "pbek/QOwnNotes",
+      "reason": "general notepad labeled as model tooling"
+    },
+    {
+      "source": "github",
+      "id": "zheznanohana/nekodrop",
+      "reason": "AirDrop clone labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "zxlie/FeHelper",
+      "reason": "general browser toolbox"
+    },
+    {
+      "source": "github",
+      "id": "zhkl0228/unidbg",
+      "reason": "Android emulator labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "CCOSTAN/Home-AssistantConfig",
+      "reason": "personal Home Assistant config, not a tool"
+    },
+    {
+      "source": "github",
+      "id": "unlayer/react-email-editor",
+      "reason": "email editor with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "speedyapply/JobSpy",
+      "reason": "job scraper library labeled as MCP"
+    },
+    {
+      "source": "github",
+      "id": "datawhalechina/daily-interview",
+      "reason": "interview notes, not a tool"
+    },
+    {
+      "source": "github",
+      "id": "didi/xiaoju-survey",
+      "reason": "general survey platform"
+    },
+    {
+      "source": "github",
+      "id": "Lumiwealth/lumibot",
+      "reason": "trading bot that places trades"
+    },
+    {
+      "source": "github",
+      "id": "0-AI-UG/cate",
+      "reason": "general coding canvas with no AI signal in the description"
+    },
+    {
+      "source": "github",
+      "id": "ChinaGodMan/UserScripts",
+      "reason": "general Tampermonkey scripts"
+    },
+    {
+      "source": "github",
+      "id": "xrpcommunity/XRP-community-wallet",
+      "reason": "crypto wallet with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "stack-chan/stack-chan",
+      "reason": "embedded robot kit with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "superfly/flyctl",
+      "reason": "general deploy CLI"
+    },
+    {
+      "source": "github",
+      "id": "ccxt/node-binance-api",
+      "reason": "Binance API library with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "psalias2006/gpu-hot",
+      "reason": "GPU dashboard with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "utkuozdemir/nvidia_gpu_exporter",
+      "reason": "Prometheus GPU exporter with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "LeanBitLab/LeanType",
+      "reason": "keyboard app with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "step-security/harden-runner",
+      "reason": "CI security runner, not an AI agent"
+    },
+    {
+      "source": "github",
+      "id": "cloudflare/mcp",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "github",
+      "id": "microsoft/generative-ai-with-javascript",
+      "reason": "course, not a tool"
+    },
+    {
+      "source": "github",
+      "id": "kennss/SiliconScope",
+      "reason": "system monitor with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "microsoft/XStudio",
+      "reason": "general cloud testing tool"
+    },
+    {
+      "source": "github",
+      "id": "goat-sdk/goat",
+      "reason": "description says the repository is archived"
+    },
+    {
+      "source": "github",
+      "id": "jal-co/shieldcn",
+      "reason": "README badge generator labeled as agent skills"
+    },
+    {
+      "source": "github",
+      "id": "Vonage/vonage-php-sdk-core",
+      "reason": "general Vonage API client"
+    },
+    {
+      "source": "github",
+      "id": "EDDiscovery/EDDiscovery",
+      "reason": "Elite Dangerous companion app, not an AI tool"
+    },
+    {
+      "source": "github",
+      "id": "j178/leetgo",
+      "reason": "LeetCode helper with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "ryanfrigo/kalshi-ai-trading-bot",
+      "reason": "prediction-market trading bot"
+    },
+    {
+      "source": "github",
+      "id": "Mon-ius/Docker-Warp-Socks",
+      "reason": "Cloudflare WARP proxy with no AI signal"
+    },
+    {
+      "source": "github",
+      "id": "EDCD/EDDI",
+      "reason": "Elite Dangerous companion app, not an AI tool"
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen3-TTS Demo",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Chatterbox TTS",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Agent Memory Leaderboard",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "MMAudio — generating synchronized audio from video/text",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "MiniMax-H3-Image",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "MinerU Document Extraction Tools",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "GAIA Leaderboard",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Browser",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "DeepSeek OCR Demo",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "DeepSite",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Demo Playground",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "FABRIC: Personalizing Diffusion Models with Iterative Feedback",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "TabArena",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "HunyuanDiT",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "LLM Hallucination Leaderboard",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "AI Text Humanizer",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Ava",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Wllama",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "AI Text Detector",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "AuK",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Whiteboard AI Tutor",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Krea 2 LoRA Browser",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Bonsai {1, 1.58}-bit GPU",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "SenseVoice",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "The timm Leaderboard",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "AI Energy Score Leaderboard",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "MOSS TTS Nano",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen Image Edit + Loras built-in",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "LTX-2",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "AIR-Bench Leaderboard",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "LTX 2.3 Studio · AI Scene Planner",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Leaderboard - FINAL Bench 'Metacognitive'",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Virtual Try-On Studio",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Agent Manager",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Russian Text To Speech",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Live Portrait",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Matcha TTS",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Applio",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Ultralytics YOLO11",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "LTX-2.3",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "GLM-5",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "privacy-filter",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "MiniMax-Music3",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Minimax-h3-Turbo",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "supertonic-3",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "krea2-identity-edit",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Step-3.5-Flash",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "MOSS-Image",
+      "reason": "near-identical name"
+    },
+    {
+      "source": "huggingface",
+      "id": "Qwen-Image-2.1-viggle-turbo",
+      "reason": "near-identical name"
+    }
+  ],
+  "relabelCount": 24,
+  "relabels": [
+    {
+      "id": "ruvnet/RuView",
+      "from": "MCP servers",
+      "to": "research-data",
+      "why": "monitoring app moved out of MCP servers"
+    },
+    {
+      "id": "Ebony-Vinyl/dsh-our-free-model",
+      "from": "Image/video/voice",
+      "to": "models",
+      "why": "LLM gateway moved out of image/video/voice"
+    },
+    {
+      "id": "koala73/worldmonitor",
+      "from": "MCP servers",
+      "to": "research-data",
+      "why": "monitoring app moved out of MCP servers"
+    },
+    {
+      "id": "netdata/netdata",
+      "from": "MCP servers",
+      "to": "research-data",
+      "why": "monitoring app moved out of MCP servers"
+    },
+    {
+      "id": "reactive-resume/reactive-resume",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "resume builder moved out of MCP servers"
+    },
+    {
+      "id": "drawdb-io/drawdb",
+      "from": "MCP servers",
+      "to": "design",
+      "why": "database diagram editor moved out of MCP servers"
+    },
+    {
+      "id": "Fosowl/agenticSeek",
+      "from": "Image/video/voice",
+      "to": "ai-agents",
+      "why": "local agent moved out of image/video/voice"
+    },
+    {
+      "id": "wavetermdev/waveterm",
+      "from": "n8n/automation",
+      "to": "vibe-coding",
+      "why": "AI terminal moved out of n8n/automation"
+    },
+    {
+      "id": "huggingface/datasets",
+      "from": "Image/video/voice",
+      "to": "research-data",
+      "why": "dataset hub moved out of image/video/voice"
+    },
+    {
+      "id": "huggingface/peft",
+      "from": "Image/video/voice",
+      "to": "models",
+      "why": "fine-tuning library moved out of image/video/voice"
+    },
+    {
+      "id": "ahmedkhaleel2004/gitdiagram",
+      "from": "Image/video/voice",
+      "to": "vibe-coding",
+      "why": "code diagram tool moved out of image/video/voice"
+    },
+    {
+      "id": "leon-ai/leon",
+      "from": "Image/video/voice",
+      "to": "ai-agents",
+      "why": "personal assistant moved out of image/video/voice"
+    },
+    {
+      "id": "openvinotoolkit/openvino",
+      "from": "Image/video/voice",
+      "to": "models",
+      "why": "inference toolkit moved out of image/video/voice"
+    },
+    {
+      "id": "homarr-labs/dashboard-icons",
+      "from": "MCP servers",
+      "to": "design",
+      "why": "icon pack moved out of MCP servers"
+    },
+    {
+      "id": "cactus-compute/jacobi",
+      "from": "Image/video/voice",
+      "to": "models",
+      "why": "ML framework moved out of image/video/voice"
+    },
+    {
+      "id": "TestSprite/testsprite-cli",
+      "from": "n8n/automation",
+      "to": "vibe-coding",
+      "why": "AI terminal moved out of n8n/automation"
+    },
+    {
+      "id": "sugarforever/chat-ollama",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "MCP label removed because the text has no MCP signal"
+    },
+    {
+      "id": "DeepInsight-AI/DeepBI",
+      "from": "Open-source models/LLM tooling",
+      "to": "open-source-ai-tools",
+      "why": "general software moved out of Models"
+    },
+    {
+      "id": "NVIDIA-AI-Blueprints/video-search-and-summarization",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "MCP label removed because the text has no MCP signal"
+    },
+    {
+      "id": "Rath-Team/OpenRath",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "MCP label removed because the text has no MCP signal"
+    },
+    {
+      "id": "Playa-Cyrene/Cyrene-Agent",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "MCP label removed because the text has no MCP signal"
+    },
+    {
+      "id": "dark-hxx/CLI-Manager",
+      "from": "n8n/automation",
+      "to": "vibe-coding",
+      "why": "AI terminal moved out of n8n/automation"
+    },
+    {
+      "id": "vllora/vllora",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "MCP label removed because the text has no MCP signal"
+    },
+    {
+      "id": "ziguishian/MxPage",
+      "from": "MCP servers",
+      "to": "open-source-ai-tools",
+      "why": "MCP label removed because the text has no MCP signal"
+    }
+  ]
+}

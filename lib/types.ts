@@ -46,7 +46,7 @@ export const CATEGORIES = [
   },
   {
     slug: "n8n-workflows",
-    name: "n8n workflows",
+    name: "n8n Workflows",
     short: "n8n",
     blurb: "Importable n8n workflows for inbox, content, sales, and ops.",
     line: "Import a workflow and connect your own accounts.",
@@ -70,6 +70,15 @@ export const CATEGORIES = [
     line: "Keep the short version next to the work.",
     color: "#67e8f9",
     mark: "Ch",
+  },
+  {
+    slug: "models",
+    name: "Models",
+    short: "Models",
+    blurb: "Open model weights and the tooling used to run, train, or serve them.",
+    line: "Pick a model, then run it or build on it.",
+    color: "#fb7185",
+    mark: "Mo",
   },
   {
     slug: "open-source-ai-tools",
@@ -274,8 +283,52 @@ export type Catalog = {
   items: CatalogItem[];
 };
 
+export type SourceKind = "x" | "github" | "n8n" | "huggingface" | "prompts.chat";
+export type Tier = "loved-on-x" | "library";
+
+export type LibraryItem = {
+  slug: string;
+  name: string;
+  description: string;
+  source: Exclude<SourceKind, "x">;
+  tier: "library";
+  section: CategorySlug;
+  stars: number | null;
+  likes: number | null;
+  views: number | null;
+  lastUpdated: string | null;
+  license: string | null;
+  language: string | null;
+  url: string;
+  githubRepo: string | null;
+  previewImage: string | null;
+  contributors: number | null;
+  rankScore: number;
+};
+
+export type DirectoryCard = {
+  slug: string;
+  name: string;
+  summary: string;
+  section: CategorySlug;
+  source: SourceKind;
+  tier: Tier;
+  resourceType?: string;
+  stars?: number | null;
+  likes?: number | null;
+  views?: number | null;
+  lastUpdated?: string | null;
+  license?: string | null;
+  language?: string | null;
+  url: string;
+  githubRepo?: string | null;
+  previewImage?: string | null;
+  isNew?: boolean;
+  firstSeen?: string | null;
+};
+
 export type SearchHit = {
-  item: CatalogItem;
+  item: DirectoryCard;
   score: number;
   why: string;
 };

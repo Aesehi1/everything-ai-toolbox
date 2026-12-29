@@ -1,50 +1,43 @@
 import Link from "next/link";
 import { ToolPreview } from "@/components/ToolPreview";
-import { formatCount, originLabel } from "@/lib/catalog";
-import { githubPreviewUrl, githubRepo } from "@/lib/github";
-import { pickedBecause } from "@/lib/picks";
-import { categoryBySlug, itemCategories, type CatalogItem } from "@/lib/types";
+import { formatCount, sourceLabel, tierLabel } from "@/lib/format";
+import { categoryBySlug, type DirectoryCard } from "@/lib/types";
 
 export function ItemCard({
   item,
   why,
-  showPick = false,
   preview = true,
 }: {
-  item: CatalogItem;
+  item: DirectoryCard;
   why?: string;
-  showPick?: boolean;
   preview?: boolean;
 }) {
-  const categories = itemCategories(item)
-    .map((slug) => categoryBySlug(slug))
-    .filter((category) => category != null);
-  const repo = githubRepo(item);
-  const note = showPick ? pickedBecause(item.slug) : undefined;
-  const showPreview = preview && Boolean(githubPreviewUrl(item));
+  const category = categoryBySlug(item.section);
+  const showPreview = preview && Boolean(item.previewImage);
   return (
     <article className={`card${showPreview ? " card-preview" : ""}`}>
-      {showPreview ? <ToolPreview item={item} /> : null}
+      {showPreview ? <ToolPreview name={item.name} src={item.previewImage} fallback={item.githubRepo} /> : null}
       <div className="card-body">
         <div className="meta">
-          {categories.slice(0, 2).map((category) => (
-            <span key={category.slug} className="tag">{category.name}</span>
-          ))}
-          <span className="tag">{item.resourceType}</span>
+          <span className={`tier-badge${item.tier === "library" ? " library" : ""}`}>{tierLabel(item.tier)}</span>
+          <span className="tag">Source: {sourceLabel(item.source)}</span>
+          {category ? <span className="tag">{category.name}</span> : null}
+          {item.resourceType ? <span className="tag">{item.resourceType}</span> : null}
           {item.isNew ? <span className="tag new-badge">New</span> : null}
-          <span>{originLabel(item)}</span>
         </div>
         <h3>
           <Link href={`/items/${item.slug}`}>{item.name}</Link>
         </h3>
-        {repo ? <p className="repo">{repo}</p> : null}
+        {item.githubRepo ? <p className="repo">{item.githubRepo}</p> : null}
         <p className="muted">{item.summary.length > 180 ? `${item.summary.slice(0, 177).replace(/\s+\S*$/, "")}…` : item.summary}</p>
-        {note ? <p className="pick-note">{note}</p> : null}
         {why ? <p className="why">{why}</p> : null}
         <div className="meta" style={{ marginTop: 8 }}>
-          {item.popularity.githubStars != null ? <span>{formatCount(item.popularity.githubStars)} GitHub stars</span> : null}
-          {item.popularity.xViews ? <span>{formatCount(item.popularity.xViews)} weighted X views</span> : null}
+          {item.stars != null ? <span>{formatCount(item.stars)} GitHub stars</span> : null}
+          {item.tier === "loved-on-x" && item.views ? <span>{formatCount(item.views)} weighted X views</span> : null}
+          {item.source === "n8n" && item.views ? <span>{formatCount(item.views)} views</span> : null}
+          {item.likes != null ? <span>{formatCount(item.likes)} likes</span> : null}
           {item.firstSeen ? <span>First seen {item.firstSeen}</span> : null}
+          {item.lastUpdated && item.tier === "library" ? <span>Updated {item.lastUpdated}</span> : null}
         </div>
       </div>
     </article>

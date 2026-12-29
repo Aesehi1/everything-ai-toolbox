@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { BrowseList } from "@/components/BrowseList";
 import { itemsByGoal } from "@/lib/catalog";
+import { cardFromCatalog } from "@/lib/directory";
 import { GOALS, goalBySlug } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -19,12 +20,12 @@ export default async function GoalPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ sort?: string; type?: string }>;
+  searchParams: Promise<{ sort?: string; page?: string }>;
 }) {
   const { slug } = await params;
   const goal = goalBySlug(slug);
   if (!goal) notFound();
-  const items = itemsByGoal(goal.name);
+  const items = itemsByGoal(goal.name).map(cardFromCatalog);
   return (
     <div className="shell page">
       <p className="page-count">{items.length}</p>

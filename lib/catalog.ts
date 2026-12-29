@@ -1,7 +1,16 @@
 import catalogJson from "@/data/catalog.json";
+import { formatCount } from "@/lib/format";
 import { itemCategories, type Catalog, type CatalogItem } from "@/lib/types";
 
+export { formatCount };
+
 export const catalog = catalogJson as Catalog;
+
+export function isNewsOrArticle(item: CatalogItem): boolean {
+  const slug = item.slug.toLowerCase();
+  const name = item.name.toLowerCase();
+  return slug.endsWith("-article") || /\b(article|newsletter|roundup)$/.test(name) || /\b(news|newsletter)\b/.test(name);
+}
 
 export function allItems(): CatalogItem[] {
   return catalog.items;
@@ -28,11 +37,32 @@ export function trendScore(item: CatalogItem): number {
   return stars + likes * 20;
 }
 
+export function lovedOnX(limit = 8): CatalogItem[] {
+  const seen = new Set<string>();
+  const picked: CatalogItem[] = [];
+  const ranked = [...catalog.items]
+    .filter((item) => !isNewsOrArticle(item) && (item.popularity.xViews ?? 0) > 0)
+    .sort(
+      (a, b) =>
+        (b.popularity.xViews ?? 0) - (a.popularity.xViews ?? 0) ||
+        (b.popularity.xLikes ?? 0) - (a.popularity.xLikes ?? 0) ||
+        a.name.localeCompare(b.name),
+    );
+  for (const item of ranked) {
+    const key = item.popularity.githubRepo || item.slug;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    picked.push(item);
+    if (picked.length === limit) break;
+  }
+  return picked;
+}
+
 export function trendingItems(limit = 8): CatalogItem[] {
   const seen = new Set<string>();
   const picked: CatalogItem[] = [];
   const ranked = [...catalog.items]
-    .filter((item) => (item.popularity.xViews ?? 0) > 0 || (item.popularity.trendScore ?? 0) > 0)
+    .filter((item) => !isNewsOrArticle(item) && ((item.popularity.xViews ?? 0) > 0 || (item.popularity.trendScore ?? 0) > 0))
     .sort((a, b) => trendScore(b) - trendScore(a));
   for (const item of ranked) {
     const key = item.popularity.githubRepo || item.slug;
@@ -80,13 +110,6 @@ export function newThisWeek(limit = 8): CatalogItem[] {
 
 function freshness(item: CatalogItem): string {
   return item.popularity.latestPostAt || item.popularity.pushedAt || item.updated || item.added;
-}
-
-export function formatCount(value?: number | null): string {
-  if (value == null) return "none";
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
-  if (value >= 1_000) return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
-  return String(value);
 }
 
 export function originLabel(item: CatalogItem): string {

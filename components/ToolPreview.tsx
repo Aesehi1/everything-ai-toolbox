@@ -1,18 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { githubPreviewUrl, githubRepo } from "@/lib/github";
-import type { CatalogItem } from "@/lib/types";
 
 export function ToolPreview({
-  item,
+  name,
+  src,
+  fallback,
   size = "sm",
 }: {
-  item: CatalogItem;
+  name: string;
+  src?: string | null;
+  fallback?: string | null;
   size?: "sm" | "lg";
 }) {
-  const src = githubPreviewUrl(item);
-  const repo = githubRepo(item);
   const [failed, setFailed] = useState(!src);
 
   if (!src) return null;
@@ -20,7 +20,7 @@ export function ToolPreview({
   if (failed) {
     return (
       <div className={`preview preview-${size} preview-fallback`} aria-hidden="true">
-        <span>{repo || item.resourceType}</span>
+        <span>{fallback || name}</span>
       </div>
     );
   }
@@ -31,7 +31,7 @@ export function ToolPreview({
     <img
       className={`preview preview-${size}`}
       src={src}
-      alt={`${item.name} preview`}
+      alt={`${name} preview`}
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}

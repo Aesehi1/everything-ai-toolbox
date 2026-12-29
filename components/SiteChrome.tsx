@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { catalog } from "@/lib/catalog";
+import { directoryTotal, libraryGeneratedAt } from "@/lib/directory";
 
 export function SiteHeader() {
   return (
@@ -9,17 +11,19 @@ export function SiteHeader() {
         </Link>
         <p className="tagline">The internet&apos;s AI toolbox</p>
         <nav className="nav" aria-label="Primary">
-          <Link href="/latest">Latest</Link>
-          <Link href="/#categories">Categories</Link>
-          <Link href="/search">Search</Link>
+          <Link href="/loved">Loved on X</Link>
+          <Link href="/library">The Library</Link>
+          <Link href="/#sections">Sections</Link>
           <Link href="/saved">Saved</Link>
+          <Link href="/latest">Latest</Link>
           <Link href="/about">About</Link>
         </nav>
         <nav className="nav-mobile" aria-label="Mobile">
-          <Link href="/latest">Latest</Link>
-          <Link href="/#categories">Categories</Link>
-          <Link href="/search">Search</Link>
+          <Link href="/loved">Loved on X</Link>
+          <Link href="/library">The Library</Link>
+          <Link href="/#sections">Sections</Link>
           <Link href="/saved">Saved</Link>
+          <Link href="/latest">Latest</Link>
           <Link href="/about">About</Link>
         </nav>
       </div>
@@ -32,7 +36,9 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="shell footer-row">
         <span>Each entry links to its public source.</span>
-        <span>Star counts are snapshots from December 27, 2026.</span>
+        <span>
+          {directoryTotal.toLocaleString("en-US")} entries. X snapshot {catalog.xDataGatheredAt}. Library built {libraryGeneratedAt.slice(0, 10)}.
+        </span>
       </div>
     </footer>
   );

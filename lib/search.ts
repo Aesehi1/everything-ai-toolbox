@@ -1,5 +1,20 @@
-import { allItems } from "@/lib/catalog";
-import { CATEGORIES, itemCategories, type CatalogItem, type SearchHit } from "@/lib/types";
+import indexJson from "@/data/search-index.json";
+import { directoryCard } from "@/lib/directory";
+import { CATEGORIES, type SearchHit, type SourceKind } from "@/lib/types";
+
+type IndexItem = {
+  slug: string;
+  name: string;
+  description: string;
+  section: string;
+  source: SourceKind;
+  tier: string;
+  keywords: string;
+  stars?: number | null;
+  views?: number | null;
+};
+
+const INDEX = (indexJson as { items: IndexItem[] }).items;
 
 const SYNONYMS: Record<string, string[]> = {
   summarize: ["summary", "digest", "recap", "summarizes", "summarise"],
@@ -105,27 +120,9 @@ function editDistance(a: string, b: string): number {
   return prev[b.length];
 }
 
-function categoryNames(item: CatalogItem): string {
-  return itemCategories(item)
-    .map((slug) => CATEGORIES.find((category) => category.slug === slug)?.name ?? slug)
-    .join(" ");
-}
-
-function haystack(item: CatalogItem): string {
-  return normalize(
-    [
-      item.name,
-      item.summary,
-      item.category,
-      categoryNames(item),
-      item.resourceType,
-      item.origin,
-      item.goals.join(" "),
-      item.keywords.join(" "),
-      item.useCases.join(" "),
-      item.whoItsFor,
-    ].join(" "),
-  );
+function haystack(item: IndexItem): string {
+  const category = CATEGORIES.find((row) => row.slug === item.section)?.name ?? item.section;
+  return normalize([item.name, item.description, item.section, category, item.source, item.keywords].join(" "));
 }
 
 function hasTerm(text: string, words: string[], term: string): boolean {
@@ -165,7 +162,7 @@ function phraseBoost(query: string): { terms: string[]; categories: string[] } {
   return { terms: [...new Set(terms)], categories: [...new Set(categories)] };
 }
 
-function whyFor(item: CatalogItem, query: string): string {
+function whyFor(item: IndexItem, query: string): string {
   const text = haystack(item);
   const words = text.split(" ");
   const phrase = normalize(query);
@@ -191,21 +188,30 @@ function whyFor(item: CatalogItem, query: string): string {
     .filter((term) => queryWords.has(term))
     .filter((term) => term.includes(" ") || term.length >= 4)
     .slice(0, 2);
-  const category = CATEGORIES.find((row) => row.slug === item.category)?.name ?? "this catalog";
+  const category = CATEGORIES.find((row) => row.slug === item.section)?.name ?? "this directory";
   if (!picked.length) return `Listed under ${category}.`;
   const terms = picked.map((term) => `“${term}”`).join(" and ");
   return `Matches ${terms} in ${category}.`;
 }
 
-export function searchCatalog(query: string, limit = 40): SearchHit[] {
+export function searchCatalog(
+  query: string,
+  limit = 40,
+  filters: { source?: string; section?: string; xOnly?: boolean } = {},
+): SearchHit[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
   const queryTokens = tokens(trimmed);
   const phrase = normalize(trimmed);
   const boost = phraseBoost(trimmed);
   const hits: SearchHit[] = [];
+  const wantsN8n = /\bn8n\b/.test(phrase);
 
-  for (const item of allItems()) {
+  for (const item of INDEX) {
+    if (filters.xOnly && item.source !== "x") continue;
+    if (filters.source && filters.source !== "all" && item.source !== filters.source) continue;
+    if (filters.section && filters.section !== "all" && item.section !== filters.section) continue;
+
     const text = haystack(item);
     const words = text.split(" ");
     let score = 0;
@@ -234,10 +240,9 @@ export function searchCatalog(query: string, limit = 40): SearchHit[] {
     }
     if (phraseHits > 0) originalHits += 1;
 
-    const categories = itemCategories(item);
     const writingGoal = phrase.includes("less like ai") || phrase.includes("sound less like");
     const writingText = /\b(writing|humaniz\w*|prose|rewrite|rewriter)\b/.test(text);
-    if (boost.categories.some((category) => categories.includes(category as CatalogItem["category"]))) {
+    if (boost.categories.includes(item.section)) {
       if (!writingGoal || writingText) score += 10;
       originalHits += 1;
     }
@@ -248,30 +253,35 @@ export function searchCatalog(query: string, limit = 40): SearchHit[] {
       if (detectorOnly) score -= 10;
     }
 
-    const goalHit = item.goals.some((goal) => phrase.includes(goal.toLowerCase()));
-    if (goalHit) score += 4;
-
     if (originalHits === 0 || score <= 0) continue;
     if (queryTokens.length >= 3 && originalHits < 2 && phraseHits === 0 && !text.includes(phrase)) continue;
 
-    score += Math.min(1.6, Math.log10((item.popularity.githubStars ?? 0) + 10) * 0.22);
-    score += Math.min(1.8, Math.log10((item.popularity.xViews ?? 0) + 10) * 0.18);
+    score += Math.min(1.6, Math.log10((item.stars ?? 0) + 10) * 0.22);
+    score += Math.min(1.8, Math.log10((item.views ?? 0) + 10) * 0.18);
+    if (item.source === "n8n" && !wantsN8n) score -= 4;
 
+    const card = directoryCard(item.slug);
+    if (!card) continue;
     hits.push({
-      item,
+      item: card,
       score,
       why: whyFor(item, trimmed),
     });
   }
 
-  return hits.sort((a, b) => b.score - a.score).slice(0, limit);
+  return hits.sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name)).slice(0, limit);
 }
 
-export function groupHits(hits: SearchHit[]): Record<string, SearchHit[]> {
+export function groupHits(hits: SearchHit[]): { groups: Record<string, SearchHit[]>; n8n: SearchHit[] } {
   const groups: Record<string, SearchHit[]> = {};
+  const n8n: SearchHit[] = [];
   for (const hit of hits) {
-    groups[hit.item.category] ??= [];
-    groups[hit.item.category].push(hit);
+    if (hit.item.source === "n8n") {
+      n8n.push(hit);
+      continue;
+    }
+    groups[hit.item.section] ??= [];
+    groups[hit.item.section].push(hit);
   }
-  return groups;
+  return { groups, n8n };
 }

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ItemCard } from "@/components/ItemCard";
-import { sortItems } from "@/lib/catalog";
-import type { CatalogItem } from "@/lib/types";
+import { paginate, sortDirectory } from "@/lib/directory";
+import type { DirectoryCard } from "@/lib/types";
 
-function hrefFor(basePath: string, sort: string, type: string, defaultSort: string) {
+function hrefFor(basePath: string, sort: string, page: number, defaultSort: string) {
   const params = new URLSearchParams();
   if (sort && sort !== defaultSort) params.set("sort", sort);
-  if (type && type !== "all") params.set("type", type);
+  if (page > 1) params.set("page", String(page));
   const query = params.toString();
   return query ? `${basePath}?${query}` : basePath;
 }
@@ -17,23 +17,21 @@ function BrowseView({
   basePath,
   defaultSort,
   sort,
-  type,
+  page,
   preview,
 }: {
-  items: CatalogItem[];
+  items: DirectoryCard[];
   basePath: string;
   defaultSort: string;
   sort?: string;
-  type?: string;
+  page?: string;
   preview: boolean;
 }) {
   const activeSort = sort || defaultSort;
-  const activeType = type || "all";
-  const types = [...new Set(items.map((item) => item.resourceType))].sort();
-  const filtered = activeType === "all" ? items : items.filter((item) => item.resourceType === activeType);
-  const sorted = sortItems(filtered, activeSort);
+  const sorted = sortDirectory(items, activeSort);
+  const paged = paginate(sorted, Number(page || "1") || 1, 40);
   const options = [
-    ["trending", "Trending"],
+    ["trending", "Ranked"],
     ["loved", "Most starred"],
     ["newest", "Recently updated"],
     ["latest", "Latest"],
@@ -44,7 +42,7 @@ function BrowseView({
         {options.map(([value, label]) => (
           <Link
             key={value}
-            href={hrefFor(basePath, value, activeType, defaultSort)}
+            href={hrefFor(basePath, value, 1, defaultSort)}
             className="chip"
             aria-current={activeSort === value ? "true" : undefined}
           >
@@ -52,27 +50,28 @@ function BrowseView({
           </Link>
         ))}
       </div>
-      <div className="toolbar" aria-label="Resource type">
-        <Link href={hrefFor(basePath, activeSort, "all", defaultSort)} className="chip" aria-current={activeType === "all" ? "true" : undefined}>
-          All types
-        </Link>
-        {types.map((value) => (
-          <Link
-            key={value}
-            href={hrefFor(basePath, activeSort, value, defaultSort)}
-            className="chip"
-            aria-current={activeType === value ? "true" : undefined}
-          >
-            {value}
-          </Link>
-        ))}
-      </div>
-      <p className="muted">{sorted.length} entries</p>
+      <p className="muted">
+        {paged.total.toLocaleString("en-US")} entries · page {paged.page} of {paged.pages}
+      </p>
       <div className="grid cards">
-        {sorted.map((item) => (
+        {paged.rows.map((item) => (
           <ItemCard key={item.slug} item={item} preview={preview} />
         ))}
       </div>
+      {paged.pages > 1 ? (
+        <div className="toolbar pager">
+          {paged.page > 1 ? (
+            <Link className="chip" href={hrefFor(basePath, activeSort, paged.page - 1, defaultSort)}>
+              Previous
+            </Link>
+          ) : null}
+          {paged.page < paged.pages ? (
+            <Link className="chip" href={hrefFor(basePath, activeSort, paged.page + 1, defaultSort)}>
+              Next
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -84,11 +83,11 @@ async function BrowseFromQuery({
   preview,
   searchParams,
 }: {
-  items: CatalogItem[];
+  items: DirectoryCard[];
   basePath: string;
   defaultSort: string;
   preview: boolean;
-  searchParams: Promise<{ sort?: string; type?: string }>;
+  searchParams: Promise<{ sort?: string; page?: string }>;
 }) {
   const query = await searchParams;
   return (
@@ -97,7 +96,7 @@ async function BrowseFromQuery({
       basePath={basePath}
       defaultSort={defaultSort}
       sort={query.sort}
-      type={query.type}
+      page={query.page}
       preview={preview}
     />
   );
@@ -110,25 +109,15 @@ export function BrowseList({
   preview = true,
   searchParams,
 }: {
-  items: CatalogItem[];
+  items: DirectoryCard[];
   basePath: string;
   defaultSort?: string;
   preview?: boolean;
-  searchParams: Promise<{ sort?: string; type?: string }>;
+  searchParams: Promise<{ sort?: string; page?: string; type?: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <BrowseView items={items} basePath={basePath} defaultSort={defaultSort} preview={preview} />
-      }
-    >
-      <BrowseFromQuery
-        items={items}
-        basePath={basePath}
-        defaultSort={defaultSort}
-        preview={preview}
-        searchParams={searchParams}
-      />
+    <Suspense fallback={<BrowseView items={items} basePath={basePath} defaultSort={defaultSort} preview={preview} />}>
+      <BrowseFromQuery items={items} basePath={basePath} defaultSort={defaultSort} preview={preview} searchParams={searchParams} />
     </Suspense>
   );
 }
