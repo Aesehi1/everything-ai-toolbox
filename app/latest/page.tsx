@@ -19,7 +19,7 @@ export default function LatestPage({
       <p className="kicker">first seen this week</p>
       <h1 className="page-title">Latest</h1>
       <p className="muted">
-        The Loved on X catalog, ordered by the earliest X post we have for each entry. {week} entries were first seen on December 21, 2026 or later. Entries first seen in the last two weeks are marked New. That date can be later than the day the tool was released.
+        The Popular on X catalog, ordered by the earliest X post we have for each entry. {week} entries were first seen on December 21, 2026 or later. Entries first seen in the last two weeks are marked New. That date can be later than the day the tool was released.
       </p>
       <BrowseList items={items} basePath="/latest" defaultSort="latest" searchParams={searchParams} preview={false} />
     </div>

@@ -72,7 +72,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           </p>
         </article>
         <aside className="panel loved-aside">
-          <p className="kicker">Loved on X</p>
+          <p className="kicker">Popular on X</p>
           <p className="loved-views">{formatExact(catalogItem.popularity.xViews)}</p>
           {catalogItem.popularity.xPostUrl ? (
             <p>

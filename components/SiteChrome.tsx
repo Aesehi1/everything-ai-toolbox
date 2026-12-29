@@ -6,7 +6,7 @@ import "./toolbox.css";
 
 function MenuLinks() {
   return <>
-    <Link href="/loved">Loved on X</Link>
+    <Link href="/loved">Popular on X</Link>
     <Link href="/library">Library</Link>
     <Link href="/#sections">Sections</Link>
     <Link href="/saved">Saved <svg width="15" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z" fill="none" stroke="currentColor" strokeWidth="2.3" /></svg></Link>
@@ -27,7 +27,7 @@ export function SiteHeader() {
             </svg>
           </summary>
           <nav aria-label="Mobile">
-            <a href="/loved">Loved on X</a><a href="/library">Library</a>
+            <a href="/loved">Popular on X</a><a href="/library">Library</a>
             <a href="/#sections">Sections</a><a href="/saved">Saved</a>
             <a href="/latest">Latest</a><a href="/about">About</a>
           </nav>

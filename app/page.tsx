@@ -79,7 +79,7 @@ function HomeView({ params }: { params: HomeParams }) {
       <Discovery />
       <section id="loved-on-x" className="ea-loved">
         <div className="ea-head">
-          <h2>Loved on X <span aria-hidden="true">↗</span></h2>
+          <h2>Popular on X <span aria-hidden="true">↗</span></h2>
           <Link href="/loved">View all ↗</Link>
         </div>
         {loved.map((item, index) => (
@@ -151,7 +151,7 @@ function HomeView({ params }: { params: HomeParams }) {
         <div className="section-head"><h2>Inside the directory</h2><Link href="/about" className="right">How we select entries ↗</Link></div>
         <div className="stat-grid">
           <p><b>{formatExact(directoryTotal)}</b><span>Total entries</span></p>
-          <p><b>{formatExact(sources.x)}</b><span>Loved on X</span></p>
+          <p><b>{formatExact(sources.x)}</b><span>Popular on X</span></p>
           <p><b>{formatExact(directoryReport.library)}</b><span>Library entries</span></p>
           <p><b>{formatExact(sources.github)}</b><span>GitHub projects in the Library</span></p>
         </div>

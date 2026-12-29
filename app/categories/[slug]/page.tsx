@@ -47,7 +47,7 @@ export default async function CategoryPage({
           <h1 className="page-title">{category.name}</h1>
           <p className="cat-line">“{category.line}”</p>
           <p className="muted">{category.blurb}</p>
-          <p className="muted">Loved on X and Library entries in this section. X snapshot {catalog.xDataGatheredAt}.</p>
+          <p className="muted">Popular on X and Library entries in this section. X snapshot {catalog.xDataGatheredAt}.</p>
           {match ? (
             <div className="price-row">
               <p>

@@ -35,7 +35,7 @@ export function openLabel(source: string): string {
 }
 
 export function tierLabel(tier: string): string {
-  return tier === "library" ? "Library" : "Loved on X";
+  return tier === "library" ? "Library" : "Popular on X";
 }
 
 export function filterHref(
