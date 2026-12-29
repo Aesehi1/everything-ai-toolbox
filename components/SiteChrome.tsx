@@ -11,7 +11,6 @@ export function SiteHeader() {
         </Link>
         <p className="tagline">The internet&apos;s AI toolbox</p>
         <nav className="nav" aria-label="Primary">
-          <Link href="/loved">Loved on X</Link>
           <Link href="/library">The Library</Link>
           <Link href="/#sections">Sections</Link>
           <Link href="/saved">Saved</Link>
@@ -19,7 +18,6 @@ export function SiteHeader() {
           <Link href="/about">About</Link>
         </nav>
         <nav className="nav-mobile" aria-label="Mobile">
-          <Link href="/loved">Loved on X</Link>
           <Link href="/library">The Library</Link>
           <Link href="/#sections">Sections</Link>
           <Link href="/saved">Saved</Link>

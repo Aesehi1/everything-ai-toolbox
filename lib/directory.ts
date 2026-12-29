@@ -158,6 +158,33 @@ export function libraryCards(limit?: number): DirectoryCard[] {
   return typeof limit === "number" ? rows.slice(0, limit) : rows;
 }
 
+function catalogMatchesSection(item: CatalogItem, section: string): boolean {
+  return section === "all" || itemCategories(item).includes(section as CategorySlug);
+}
+
+export function cardsForFilters(source = "all", section = "all"): DirectoryCard[] {
+  const rows: DirectoryCard[] = [];
+  if (source === "all" || source === "x") {
+    const ranked = lovedOnX(catalog.items.length)
+      .filter((item) => catalogMatchesSection(item, section))
+      .map(cardFromCatalog);
+    const rankedSlugs = new Set(ranked.map((item) => item.slug));
+    const rest = catalog.items
+      .filter((item) => !rankedSlugs.has(item.slug) && catalogMatchesSection(item, section))
+      .map(cardFromCatalog);
+    rows.push(...ranked, ...rest);
+  }
+  if (source !== "x") {
+    const library = libraryItems
+      .filter((item) => (source === "all" || item.source === source) && (section === "all" || item.section === section))
+      .slice()
+      .sort((a, b) => b.rankScore - a.rankScore || a.name.localeCompare(b.name))
+      .map(cardFromLibrary);
+    rows.push(...library);
+  }
+  return rows;
+}
+
 export function latestCatalogCards(): DirectoryCard[] {
   return catalog.items.map(cardFromCatalog);
 }

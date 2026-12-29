@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { filterHref } from "@/lib/format";
 import { CATEGORIES } from "@/lib/types";
 
 const SOURCES = [
@@ -18,36 +19,43 @@ export function SearchBox({
   large = false,
   source = "all",
   section = "all",
-  xOnly = false,
 }: {
   initial?: string;
   large?: boolean;
   source?: string;
   section?: string;
-  xOnly?: boolean;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [query, setQuery] = useState(initial);
-  const [activeSource, setActiveSource] = useState(xOnly ? "x" : source);
-  const [activeSection, setActiveSection] = useState(section);
-  const [onlyX, setOnlyX] = useState(xOnly);
+  const activeSource = source;
+  const activeSection = section;
 
-  function hrefFor(nextQuery: string) {
-    const params = new URLSearchParams();
-    if (nextQuery) params.set("q", nextQuery);
-    const sourceValue = onlyX ? "x" : activeSource;
-    if (sourceValue && sourceValue !== "all") params.set("source", sourceValue);
-    if (activeSection && activeSection !== "all") params.set("section", activeSection);
-    if (onlyX) params.set("x", "1");
-    const encoded = params.toString();
-    return encoded ? `/search?${encoded}` : "/search";
+  function filterPath() {
+    return pathname === "/search" ? "/search" : "/";
+  }
+
+  function applyFilters(nextSource: string, nextSection: string) {
+    router.push(
+      filterHref(filterPath(), {
+        q: query.trim(),
+        source: nextSource,
+        section: nextSection,
+      }),
+    );
   }
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     const next = query.trim();
     if (!next) return;
-    router.push(hrefFor(next));
+    router.push(
+      filterHref("/search", {
+        q: next,
+        source: activeSource,
+        section: activeSection,
+      }),
+    );
   }
 
   return (
@@ -71,11 +79,8 @@ export function SearchBox({
                 key={value}
                 type="button"
                 className="chip"
-                aria-pressed={(!onlyX && activeSource === value) || (onlyX && value === "x")}
-                onClick={() => {
-                  setActiveSource(value);
-                  setOnlyX(value === "x");
-                }}
+                aria-pressed={activeSource === value}
+                onClick={() => applyFilters(value, activeSection)}
               >
                 {label}
               </button>
@@ -83,7 +88,11 @@ export function SearchBox({
           </div>
           <label className="filter-section">
             <span className="sr-only">Section</span>
-            <select value={activeSection} onChange={(event) => setActiveSection(event.target.value)} aria-label="Section">
+            <select
+              value={activeSection}
+              onChange={(event) => applyFilters(activeSource, event.target.value)}
+              aria-label="Section"
+            >
               <option value="all">Section: All sections</option>
               {CATEGORIES.map((category) => (
                 <option key={category.slug} value={category.slug}>
@@ -91,18 +100,6 @@ export function SearchBox({
                 </option>
               ))}
             </select>
-          </label>
-          <label className="filter-toggle">
-            <input
-              type="checkbox"
-              checked={onlyX}
-              onChange={(event) => {
-                setOnlyX(event.target.checked);
-                if (event.target.checked) setActiveSource("x");
-                else if (activeSource === "x") setActiveSource("all");
-              }}
-            />
-            On X only
           </label>
         </div>
       ) : null}

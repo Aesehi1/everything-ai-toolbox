@@ -197,7 +197,7 @@ function whyFor(item: IndexItem, query: string): string {
 export function searchCatalog(
   query: string,
   limit = 40,
-  filters: { source?: string; section?: string; xOnly?: boolean } = {},
+  filters: { source?: string; section?: string } = {},
 ): SearchHit[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
@@ -208,7 +208,6 @@ export function searchCatalog(
   const wantsN8n = /\bn8n\b/.test(phrase);
 
   for (const item of INDEX) {
-    if (filters.xOnly && item.source !== "x") continue;
     if (filters.source && filters.source !== "all" && item.source !== filters.source) continue;
     if (filters.section && filters.section !== "all" && item.section !== filters.section) continue;
 

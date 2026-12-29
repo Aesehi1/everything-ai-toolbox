@@ -37,3 +37,16 @@ export function openLabel(source: string): string {
 export function tierLabel(tier: string): string {
   return tier === "library" ? "Library" : "Loved on X";
 }
+
+export function filterHref(
+  basePath: string,
+  filters: { q?: string; source?: string; section?: string; page?: number },
+): string {
+  const params = new URLSearchParams();
+  if (filters.q) params.set("q", filters.q);
+  if (filters.source && filters.source !== "all") params.set("source", filters.source);
+  if (filters.section && filters.section !== "all") params.set("section", filters.section);
+  if (filters.page && filters.page > 1) params.set("page", String(filters.page));
+  const encoded = params.toString();
+  return encoded ? `${basePath}?${encoded}` : basePath;
+}

@@ -1,5 +1,6 @@
 import { ItemCard } from "@/components/ItemCard";
 import { SearchBox } from "@/components/SearchBox";
+import { SourceBrowse } from "@/components/SourceBrowse";
 import { groupHits, searchCatalog } from "@/lib/search";
 import { CATEGORIES } from "@/lib/types";
 
@@ -7,15 +8,18 @@ export function SearchResults({
   query,
   source,
   section,
-  xOnly,
+  page,
+  showSearchBox = true,
 }: {
   query: string;
   source: string;
   section: string;
-  xOnly: boolean;
+  page?: string;
+  showSearchBox?: boolean;
 }) {
-  const hits = query ? searchCatalog(query, 48, { source, section, xOnly }) : [];
-  const wantsN8n = /\bn8n\b/i.test(query);
+  const browsing = !query && (source !== "all" || section !== "all");
+  const hits = query ? searchCatalog(query, 48, { source, section }) : [];
+  const wantsN8n = /\bn8n\b/i.test(query) || source === "n8n";
   const grouped = groupHits(hits);
   const primary = wantsN8n ? hits : hits.filter((hit) => hit.item.source !== "n8n");
   const { groups } = groupHits(primary.slice(6));
@@ -23,10 +27,13 @@ export function SearchResults({
 
   return (
     <div>
-      <div style={{ margin: "18px 0 8px" }}>
-        <SearchBox initial={query} large source={source} section={section} xOnly={xOnly} />
-      </div>
-      {!query ? <p className="muted">Enter a job to see matching tools.</p> : null}
+      {showSearchBox ? (
+        <div style={{ margin: "18px 0 8px" }}>
+          <SearchBox key={`${query}|${source}|${section}`} initial={query} large source={source} section={section} />
+        </div>
+      ) : null}
+      {browsing ? <SourceBrowse source={source} section={section} page={page} basePath="/search" /> : null}
+      {!query && !browsing ? <p className="muted">Enter a job to see matching tools.</p> : null}
       {query && hits.length === 0 ? <p className="muted">No matches for that search. Try fewer words, such as inbox digest or pull request review.</p> : null}
       {query && hits.length > 0 ? (
         <p className="muted">

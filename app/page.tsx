@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { CategoryCards } from "@/components/CategoryCards";
 import { SearchBox } from "@/components/SearchBox";
+import { SearchResults } from "@/components/SearchResults";
+import { SourceBrowse } from "@/components/SourceBrowse";
 import { ToolPreview } from "@/components/ToolPreview";
 import { catalog, newThisWeek } from "@/lib/catalog";
 import {
@@ -17,7 +20,31 @@ function rankLabel(index: number) {
   return String(index + 1).padStart(2, "0");
 }
 
-export default function HomePage() {
+type HomeParams = { q?: string; source?: string; section?: string; page?: string };
+
+async function HomeFromQuery({ searchParams }: { searchParams: Promise<HomeParams> }) {
+  const params = await searchParams;
+  return <HomeView params={params} />;
+}
+
+export default function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<HomeParams>;
+}) {
+  return (
+    <Suspense fallback={<HomeView params={{}} />}>
+      <HomeFromQuery searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+function HomeView({ params }: { params: HomeParams }) {
+  const query = (params.q ?? "").trim();
+  const source = params.source || "all";
+  const section = params.section || "all";
+  const filtering = Boolean(query) || source !== "all" || section !== "all";
+  const showLoved = source === "all" || source === "x";
   const loved = lovedCards(5);
   const library = libraryHomeCards(8);
   const featured = library[0];
@@ -59,33 +86,43 @@ export default function HomePage() {
       </section>
 
       <section className="search-block">
-        <SearchBox large />
+        <SearchBox key={`${query}|${source}|${section}`} large initial={query} source={source} section={section} />
       </section>
 
-      <section className="section" id="loved-on-x">
-        <div className="section-head">
-          <h2>Loved on X</h2>
-          <span className="right">Tier 1 · Tools from the current catalog, ranked by weighted views of X posts.</span>
-        </div>
-        {loved.map((item, index) => (
-          <Link key={item.slug} href={`/items/${item.slug}`} className="tool-row loved-row">
-            <span className="rank">{rankLabel(index)}</span>
-            <span className="tool-name">
-              {item.name}
-              <small>{item.githubRepo || item.resourceType}</small>
-            </span>
-            <span className="tool-sum">{item.summary}</span>
-            <span className="tool-stat">
-              {formatExact(item.views)}
-              <small>weighted X views</small>
-            </span>
-          </Link>
-        ))}
-        <p className="muted" style={{ marginTop: 12 }}>
-          <Link href="/loved">See the Loved on X ranking</Link>
-        </p>
-      </section>
+      {showLoved ? (
+        <section className="section" id="loved-on-x">
+          <div className="section-head">
+            <h2>Loved on X</h2>
+            <span className="right">Tier 1 · Tools from the current catalog, ranked by weighted views of X posts.</span>
+          </div>
+          {loved.map((item, index) => (
+            <Link key={item.slug} href={`/items/${item.slug}`} className="tool-row loved-row">
+              <span className="rank">{rankLabel(index)}</span>
+              <span className="tool-name">
+                {item.name}
+                <small>{item.githubRepo || item.resourceType}</small>
+              </span>
+              <span className="tool-sum">{item.summary}</span>
+              <span className="tool-stat">
+                {formatExact(item.views)}
+                <small>weighted X views</small>
+              </span>
+            </Link>
+          ))}
+          <p className="muted" style={{ marginTop: 12 }}>
+            <Link href="/loved">See the Loved on X ranking</Link>
+          </p>
+        </section>
+      ) : null}
 
+      {query ? (
+        <SearchResults query={query} source={source} section={section} page={params.page} showSearchBox={false} />
+      ) : filtering ? (
+        <SourceBrowse source={source} section={section} page={params.page} basePath="/" />
+      ) : null}
+
+      {!filtering ? (
+      <>
       <section className="section" id="library">
         <div className="section-head">
           <h2>The Library</h2>
@@ -206,6 +243,12 @@ export default function HomePage() {
       <p className="muted" style={{ margin: "18px 0 32px" }}>
         X snapshot {catalog.xDataGatheredAt}. Catalog dated {catalog.generatedAt}.
       </p>
+      </>
+      ) : (
+      <p className="muted" style={{ margin: "18px 0 32px" }}>
+        X snapshot {catalog.xDataGatheredAt}. Catalog dated {catalog.generatedAt}.
+      </p>
+      )}
     </div>
   );
 }

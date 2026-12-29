@@ -9,18 +9,24 @@ export const metadata = {
 async function SearchBody({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; source?: string; section?: string; x?: string }>;
+  searchParams: Promise<{ q?: string; source?: string; section?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const query = params.q ?? "";
-  const xOnly = params.x === "1" || params.source === "x";
-  return <SearchResults query={query} source={params.source || "all"} section={params.section || "all"} xOnly={xOnly} />;
+  return (
+    <SearchResults
+      query={query}
+      source={params.source || "all"}
+      section={params.section || "all"}
+      page={params.page}
+    />
+  );
 }
 
 export default function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; source?: string; section?: string; x?: string }>;
+  searchParams: Promise<{ q?: string; source?: string; section?: string; page?: string }>;
 }) {
   return (
     <div className="shell page">
