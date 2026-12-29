@@ -253,6 +253,7 @@ export type CatalogItem = {
   resourceType: string;
   origin: "trending-on-x" | "curated";
   summary: string;
+  summary_original?: string;
   whoItsFor: string;
   howTo: string[];
   copyLabel: string;
@@ -290,6 +291,7 @@ export type LibraryItem = {
   slug: string;
   name: string;
   description: string;
+  description_original?: string;
   source: Exclude<SourceKind, "x">;
   tier: "library";
   section: CategorySlug;

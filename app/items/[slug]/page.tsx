@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ItemActions } from "@/components/ItemActions";
+import { ShowMore } from "@/components/ShowMore";
 import { ToolPreview } from "@/components/ToolPreview";
-import { allItems, catalog, itemBySlug, originLabel } from "@/lib/catalog";
+import { allItems, itemBySlug, originLabel } from "@/lib/catalog";
 import { libraryBySlugLookup, libraryItems } from "@/lib/directory";
 import { formatDay, formatExact, openLabel, sourceLabel, tierLabel } from "@/lib/format";
 import { githubRepo } from "@/lib/github";
@@ -29,7 +30,6 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
     const categories = itemCategories(catalogItem)
       .map((categorySlug) => categoryBySlug(categorySlug))
       .filter((category) => category != null);
-    const posts = catalogItem.sourcePosts ?? [];
     const repo = githubRepo(catalogItem);
     const note = pickedBecause(catalogItem.slug);
     return (
@@ -55,9 +55,9 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           </div>
           {note ? <p className="pick-note">{note}</p> : null}
           <h2>What it does</h2>
-          <p>{catalogItem.summary}</p>
+          <ShowMore text={catalogItem.summary} />
           <h2>Who it&apos;s for</h2>
-          <p className="muted">{catalogItem.whoItsFor}</p>
+          <ShowMore text={catalogItem.whoItsFor} className="muted" />
           <h2>How to use it</h2>
           <ol>
             {catalogItem.howTo.map((step) => (
@@ -74,40 +74,12 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         <aside className="panel loved-aside">
           <p className="kicker">Loved on X</p>
           <p className="loved-views">{formatExact(catalogItem.popularity.xViews)}</p>
-          <p className="muted">Weighted X views</p>
-          {catalogItem.popularity.xLikes ? <p className="muted">Weighted X likes: {formatExact(catalogItem.popularity.xLikes)}</p> : null}
-          {catalogItem.popularity.githubStars != null ? <p className="muted">GitHub stars: {formatExact(catalogItem.popularity.githubStars)}</p> : null}
-          <p className="muted">X snapshot: {catalogItem.popularity.xGatheredAt || catalog.xDataGatheredAt}</p>
           {catalogItem.popularity.xPostUrl ? (
             <p>
               <a className="btn open-btn" href={catalogItem.popularity.xPostUrl} target="_blank" rel="noreferrer">
                 View post on X
               </a>
             </p>
-          ) : null}
-          <h2>Source</h2>
-          <p>
-            <a href={catalogItem.sourceUrl} target="_blank" rel="noreferrer">
-              {catalogItem.sourceLabel}
-            </a>
-          </p>
-          {posts.length > 0 ? (
-            <>
-              <h2>X posts</h2>
-              <ul className="post-list">
-                {posts.slice(0, 8).map((post) => (
-                  <li key={post.url}>
-                    <a href={post.url} target="_blank" rel="noreferrer">
-                      {post.author ? `@${post.author}` : "X post"}
-                    </a>
-                    <span className="muted">
-                      {post.created_at ? ` · ${post.created_at.slice(0, 10)}` : ""}
-                      {post.views ? ` · ${formatExact(post.views)} views` : ""}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
           ) : null}
         </aside>
       </div>
@@ -137,7 +109,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
         </div>
         <h1 className="page-title">{item.name}</h1>
         <p className="repo">{item.url.replace(/^https?:\/\//, "")}</p>
-        <p className="library-lede">{item.description}</p>
+        <ShowMore text={item.description} className="library-lede" previewChars={180} />
         <ToolPreview name={item.name} src={item.previewImage} fallback={item.githubRepo || item.name} size="lg" />
         {item.previewImage ? <p className="muted">Preview image from GitHub.</p> : null}
         <dl className="record-stats">
@@ -170,15 +142,6 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
           <ItemActions slug={item.slug} copyText={item.url} title={item.name} />
         </div>
       </article>
-      <aside className="panel">
-        <h2>Two tiers</h2>
-        <p>
-          <b>Loved on X:</b> tools people are sharing widely on X, ranked by views of those posts.
-        </p>
-        <p>
-          <b>Library:</b> a wider set of tools screened for maintenance, usability and license.
-        </p>
-      </aside>
     </div>
   );
 }

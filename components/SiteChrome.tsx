@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { catalog } from "@/lib/catalog";
 import { directoryTotal, libraryGeneratedAt } from "@/lib/directory";
 
@@ -16,6 +17,7 @@ export function SiteHeader() {
           <Link href="/saved">Saved</Link>
           <Link href="/latest">Latest</Link>
           <Link href="/about">About</Link>
+          <ThemeSwitcher />
         </nav>
         <nav className="nav-mobile" aria-label="Mobile">
           <Link href="/library">The Library</Link>
@@ -23,6 +25,7 @@ export function SiteHeader() {
           <Link href="/saved">Saved</Link>
           <Link href="/latest">Latest</Link>
           <Link href="/about">About</Link>
+          <ThemeSwitcher />
         </nav>
       </div>
     </header>

@@ -22,10 +22,13 @@ export const metadata: Metadata = {
     "A directory of AI skills, prompts, MCP servers, agents, and workflows. Search by the job you need done and open the original source.",
 };
 
+const themeScript = `(function(){try{var t=localStorage.getItem("everything-ai-theme")||"system";var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.classList.toggle("light",!d);r.dataset.theme=t;}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${tight.variable}`}>
+    <html lang="en" className={`${sans.variable} ${tight.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta property="og:title" content="Everything AI" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
